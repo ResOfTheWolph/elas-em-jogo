@@ -199,7 +199,7 @@ function matchList(list, opts, emptyText) {
 
 function standingsTable(c) {
   const rows = c.standings ?? [];
-  if (!rows.length) return '<p class="empty">Classificação ainda não disponível.</p>';
+  if (!rows.length) return `<p class="empty">${c.knockout ? 'Competição a eliminar — sem tabela classificativa.' : 'Classificação ainda não disponível.'}</p>`;
   const volley = c.sport === 'voleibol';
   const head = volley
     ? '<th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th class="hidden sm:table-cell">Sets</th><th>Pts</th><th class="hidden md:table-cell">Forma</th>'

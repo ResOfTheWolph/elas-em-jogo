@@ -1,14 +1,14 @@
 {
   "meta": {
-    "updatedAt": "2026-12-04T20:34:09Z",
+    "updatedAt": "2026-12-04T20:36:38Z",
     "updatedBy": "Elas em Jogo",
-    "note": "Futsal, voleibol, Liga BPI e Seleção com dados reais. Competições europeias por atualizar.",
+    "note": "Todas as competições com dados reais.",
     "sections": {
       "liga-placard-futsal-fem": "real",
       "liga-bpi": "real",
       "liga-lidl-voleibol-fem": "real",
-      "uefa-futsal-cl-fem": "demo",
-      "cev-volley-fem": "demo",
+      "uefa-futsal-cl-fem": "real",
+      "cev-volley-fem": "real",
       "selecao-futsal-fem": "real"
     },
     "sources": {
@@ -27,6 +27,10 @@
       "selecao-futsal-fem": [
         "https://www.uefa.com/womensfutsaleuro/",
         "https://www.fpf.pt/pt/selecoes/futsal-feminino/selecao-a"
+      ],
+      "cev-volley-fem": [
+        "https://www.zerozero.pt/competicao/taca-cev-feminina-voleibol",
+        "https://www.slbenfica.pt"
       ]
     }
   },
@@ -707,31 +711,94 @@
     },
     {
       "id": "uefa-futsal-cl-fem",
-      "name": "UEFA Futsal Champions League Feminina",
-      "short": "UEFA Futsal CL",
+      "name": "Competições europeias de clubes · Futsal",
+      "short": "Futsal Europa",
       "sport": "futsal",
       "scope": "europa",
       "organizer": "UEFA",
       "season": "2026/27",
-      "stage": "Por atualizar",
-      "sourceUrl": "https://www.uefa.com",
+      "stage": "Não existe competição europeia de clubes de futsal feminino em 2026/27: a UEFA organiza apenas o Europeu de seleções (ver separador Seleção).",
+      "sourceUrl": "https://www.uefa.com/womensfutsaleuro/",
       "results": [],
       "fixtures": [],
-      "standings": []
+      "standings": [],
+      "knockout": true
     },
     {
       "id": "cev-volley-fem",
-      "name": "CEV Champions League Volley Feminina",
-      "short": "CEV CL",
+      "name": "Competições europeias CEV · Voleibol",
+      "short": "CEV",
       "sport": "voleibol",
       "scope": "europa",
       "organizer": "CEV",
       "season": "2026/27",
-      "stage": "Por atualizar",
+      "stage": "Clubes portugueses: FC Porto nos oitavos da Taça CEV · SL Benfica eliminado nos 32 avos da Challenge Cup",
       "sourceUrl": "https://www.cev.eu",
-      "results": [],
-      "fixtures": [],
-      "standings": []
+      "results": [
+        {
+          "date": "2026-12-01T18:00:00Z",
+          "competition": "Taça CEV",
+          "round": "Taça CEV · 16 avos · 2.ª mão",
+          "home": "ZOK Ub",
+          "away": "FC Porto",
+          "homeScore": 2,
+          "awayScore": 3,
+          "venue": "Ub, Sérvia"
+        },
+        {
+          "date": "2026-11-25T20:00:00Z",
+          "competition": "Taça CEV",
+          "round": "Taça CEV · 16 avos · 1.ª mão",
+          "home": "FC Porto",
+          "away": "ZOK Ub",
+          "homeScore": 3,
+          "awayScore": 0,
+          "sets": "25-22, 25-18, 25-12",
+          "venue": "Dragão Arena"
+        },
+        {
+          "date": "2026-11-04T19:45:00Z",
+          "competition": "Challenge Cup",
+          "round": "Challenge Cup · 32 avos · 2.ª mão",
+          "home": "SL Benfica",
+          "away": "Olympiacos",
+          "homeScore": 2,
+          "awayScore": 3,
+          "venue": "Pavilhão n.º 2 da Luz"
+        },
+        {
+          "date": "2026-10-28T16:00:00Z",
+          "competition": "Challenge Cup",
+          "round": "Challenge Cup · 32 avos · 1.ª mão",
+          "home": "Olympiacos",
+          "away": "SL Benfica",
+          "homeScore": 3,
+          "awayScore": 2,
+          "venue": "Pireu, Grécia"
+        }
+      ],
+      "fixtures": [
+        {
+          "date": "2026-12-15T16:00:00Z",
+          "competition": "Taça CEV",
+          "round": "Taça CEV · Oitavos · 1.ª mão (hora a confirmar)",
+          "home": "NUC Volleyball",
+          "away": "FC Porto",
+          "venue": "Neuchâtel, Suíça",
+          "broadcaster": null
+        },
+        {
+          "date": "2027-01-13T20:00:00Z",
+          "competition": "Taça CEV",
+          "round": "Taça CEV · Oitavos · 2.ª mão",
+          "home": "FC Porto",
+          "away": "NUC Volleyball",
+          "venue": "Dragão Arena",
+          "broadcaster": null
+        }
+      ],
+      "standings": [],
+      "knockout": true
     },
     {
       "id": "selecao-futsal-fem",
