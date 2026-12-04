@@ -1,0 +1,992 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-04T18:09:43.324Z",
+    "updatedBy": "Elas em Jogo",
+    "note": "Dados de demonstração — substituir por dados reais.",
+    "sections": {
+      "liga-placard-futsal-fem": "demo",
+      "liga-bpi": "demo",
+      "liga-lidl-voleibol-fem": "demo",
+      "uefa-futsal-cl-fem": "demo",
+      "cev-volley-fem": "demo",
+      "selecao-futsal-fem": "demo"
+    }
+  },
+  "competitions": [
+    {
+      "id": "liga-placard-futsal-fem",
+      "name": "Liga Placard Futsal Feminino",
+      "short": "Liga Placard",
+      "sport": "futsal",
+      "scope": "nacional",
+      "organizer": "FPF",
+      "season": "2026/27",
+      "sourceUrl": "https://www.fpf.pt",
+      "results": [
+        {
+          "date": "2026-12-01T18:00:00.000Z",
+          "round": "Jornada 10",
+          "home": "SL Benfica",
+          "away": "Nun'Álvares",
+          "homeScore": 5,
+          "awayScore": 1,
+          "venue": "Pavilhão Fidelidade"
+        },
+        {
+          "date": "2026-12-01T16:00:00.000Z",
+          "round": "Jornada 10",
+          "home": "Sporting CP",
+          "away": "Novasemente GD",
+          "homeScore": 4,
+          "awayScore": 2,
+          "venue": "Pavilhão João Rocha"
+        },
+        {
+          "date": "2026-11-30T17:00:00.000Z",
+          "round": "Jornada 10",
+          "home": "Leões Porto Salvo",
+          "away": "Quinta dos Lombos",
+          "homeScore": 2,
+          "awayScore": 2,
+          "venue": "Pav. Leões Porto Salvo"
+        },
+        {
+          "date": "2026-11-24T18:00:00.000Z",
+          "round": "Jornada 9",
+          "home": "Póvoa Futsal",
+          "away": "SL Benfica",
+          "homeScore": 0,
+          "awayScore": 6,
+          "venue": "Pav. Póvoa de Varzim"
+        },
+        {
+          "date": "2026-11-24T16:00:00.000Z",
+          "round": "Jornada 9",
+          "home": "Restauradores Avintenses",
+          "away": "Sporting CP",
+          "homeScore": 1,
+          "awayScore": 3,
+          "venue": "Pav. Avintes"
+        }
+      ],
+      "fixtures": [
+        {
+          "date": "2026-12-06T18:30:00.000Z",
+          "round": "Jornada 11",
+          "home": "Leões Porto Salvo",
+          "away": "SL Benfica",
+          "venue": "Pav. Leões Porto Salvo",
+          "broadcaster": "Canal 11"
+        },
+        {
+          "date": "2026-12-06T16:00:00.000Z",
+          "round": "Jornada 11",
+          "home": "Sporting CP",
+          "away": "Quinta dos Lombos",
+          "venue": "Pavilhão João Rocha",
+          "broadcaster": "Sporting TV"
+        },
+        {
+          "date": "2026-12-07T17:00:00.000Z",
+          "round": "Jornada 11",
+          "home": "Nun'Álvares",
+          "away": "Novasemente GD",
+          "venue": "Pav. Nun'Álvares",
+          "broadcaster": null
+        },
+        {
+          "date": "2026-12-13T18:00:00.000Z",
+          "round": "Jornada 12",
+          "home": "SL Benfica",
+          "away": "Sporting CP",
+          "venue": "Pavilhão Fidelidade",
+          "broadcaster": "BTV"
+        }
+      ],
+      "standings": [
+        {
+          "pos": 1,
+          "team": "SL Benfica",
+          "played": 10,
+          "won": 9,
+          "drawn": 1,
+          "lost": 0,
+          "gf": 52,
+          "ga": 9,
+          "points": 28,
+          "form": "VVVEV"
+        },
+        {
+          "pos": 2,
+          "team": "Sporting CP",
+          "played": 10,
+          "won": 8,
+          "drawn": 1,
+          "lost": 1,
+          "gf": 45,
+          "ga": 11,
+          "points": 25,
+          "form": "VVDVV"
+        },
+        {
+          "pos": 3,
+          "team": "Nun'Álvares",
+          "played": 10,
+          "won": 7,
+          "drawn": 0,
+          "lost": 3,
+          "gf": 33,
+          "ga": 20,
+          "points": 21,
+          "form": "DVVVD"
+        },
+        {
+          "pos": 4,
+          "team": "Novasemente GD",
+          "played": 10,
+          "won": 6,
+          "drawn": 1,
+          "lost": 3,
+          "gf": 30,
+          "ga": 21,
+          "points": 19,
+          "form": "DVEVV"
+        },
+        {
+          "pos": 5,
+          "team": "Leões Porto Salvo",
+          "played": 10,
+          "won": 5,
+          "drawn": 2,
+          "lost": 3,
+          "gf": 27,
+          "ga": 22,
+          "points": 17,
+          "form": "EVDVE"
+        },
+        {
+          "pos": 6,
+          "team": "Quinta dos Lombos",
+          "played": 10,
+          "won": 4,
+          "drawn": 2,
+          "lost": 4,
+          "gf": 22,
+          "ga": 24,
+          "points": 14,
+          "form": "EDVDV"
+        },
+        {
+          "pos": 7,
+          "team": "Restauradores Avintenses",
+          "played": 10,
+          "won": 4,
+          "drawn": 1,
+          "lost": 5,
+          "gf": 21,
+          "ga": 25,
+          "points": 13,
+          "form": "DVDEV"
+        },
+        {
+          "pos": 8,
+          "team": "Póvoa Futsal",
+          "played": 10,
+          "won": 3,
+          "drawn": 2,
+          "lost": 5,
+          "gf": 18,
+          "ga": 27,
+          "points": 11,
+          "form": "DDEVD"
+        },
+        {
+          "pos": 9,
+          "team": "AD Fundão",
+          "played": 10,
+          "won": 3,
+          "drawn": 0,
+          "lost": 7,
+          "gf": 16,
+          "ga": 30,
+          "points": 9,
+          "form": "VDDDV"
+        },
+        {
+          "pos": 10,
+          "team": "CF Os Belenenses",
+          "played": 10,
+          "won": 2,
+          "drawn": 1,
+          "lost": 7,
+          "gf": 12,
+          "ga": 41,
+          "points": 7,
+          "form": "DEDDV"
+        },
+        {
+          "pos": 11,
+          "team": "Vermoim",
+          "played": 10,
+          "won": 2,
+          "drawn": 0,
+          "lost": 8,
+          "gf": 14,
+          "ga": 29,
+          "points": 6,
+          "form": "DVDDD"
+        },
+        {
+          "pos": 12,
+          "team": "GD Chaves",
+          "played": 10,
+          "won": 1,
+          "drawn": 1,
+          "lost": 8,
+          "gf": 10,
+          "ga": 41,
+          "points": 4,
+          "form": "DDEDD"
+        }
+      ]
+    },
+    {
+      "id": "liga-bpi",
+      "name": "Liga BPI",
+      "short": "Liga BPI",
+      "sport": "futebol",
+      "scope": "nacional",
+      "organizer": "FPF",
+      "season": "2026/27",
+      "sourceUrl": "https://www.fpf.pt",
+      "results": [
+        {
+          "date": "2026-12-02T15:00:00.000Z",
+          "round": "Jornada 11",
+          "home": "SL Benfica",
+          "away": "SC Braga",
+          "homeScore": 2,
+          "awayScore": 0,
+          "venue": "Benfica Campus"
+        },
+        {
+          "date": "2026-12-02T11:00:00.000Z",
+          "round": "Jornada 11",
+          "home": "Racing Power FC",
+          "away": "Sporting CP",
+          "homeScore": 0,
+          "awayScore": 3,
+          "venue": "Est. Municipal da Amora"
+        },
+        {
+          "date": "2026-12-02T15:00:00.000Z",
+          "round": "Jornada 11",
+          "home": "FC Porto",
+          "away": "SCU Torreense",
+          "homeScore": 2,
+          "awayScore": 1,
+          "venue": "Est. Jorge Sampaio"
+        },
+        {
+          "date": "2026-11-25T15:00:00.000Z",
+          "round": "Jornada 10",
+          "home": "Valadares Gaia FC",
+          "away": "SL Benfica",
+          "homeScore": 0,
+          "awayScore": 4,
+          "venue": "Est. Municipal de Valadares"
+        }
+      ],
+      "fixtures": [
+        {
+          "date": "2026-12-09T15:00:00.000Z",
+          "round": "Jornada 12",
+          "home": "Sporting CP",
+          "away": "SL Benfica",
+          "venue": "Est. Aurélio Pereira",
+          "broadcaster": "Canal 11"
+        },
+        {
+          "date": "2026-12-09T11:00:00.000Z",
+          "round": "Jornada 12",
+          "home": "SC Braga",
+          "away": "FC Porto",
+          "venue": "Cidade Desportiva SC Braga",
+          "broadcaster": "Canal 11"
+        },
+        {
+          "date": "2026-12-09T15:00:00.000Z",
+          "round": "Jornada 12",
+          "home": "CS Marítimo",
+          "away": "Racing Power FC",
+          "venue": "Complexo do Marítimo",
+          "broadcaster": null
+        }
+      ],
+      "standings": [
+        {
+          "pos": 1,
+          "team": "SL Benfica",
+          "played": 11,
+          "won": 10,
+          "drawn": 1,
+          "lost": 0,
+          "gf": 38,
+          "ga": 5,
+          "points": 31,
+          "form": "VVVVV"
+        },
+        {
+          "pos": 2,
+          "team": "Sporting CP",
+          "played": 11,
+          "won": 9,
+          "drawn": 1,
+          "lost": 1,
+          "gf": 30,
+          "ga": 7,
+          "points": 28,
+          "form": "VVEVV"
+        },
+        {
+          "pos": 3,
+          "team": "SC Braga",
+          "played": 11,
+          "won": 8,
+          "drawn": 1,
+          "lost": 2,
+          "gf": 26,
+          "ga": 10,
+          "points": 25,
+          "form": "DVVVV"
+        },
+        {
+          "pos": 4,
+          "team": "FC Porto",
+          "played": 11,
+          "won": 7,
+          "drawn": 2,
+          "lost": 2,
+          "gf": 24,
+          "ga": 12,
+          "points": 23,
+          "form": "VEVDV"
+        },
+        {
+          "pos": 5,
+          "team": "SCU Torreense",
+          "played": 11,
+          "won": 6,
+          "drawn": 1,
+          "lost": 4,
+          "gf": 18,
+          "ga": 15,
+          "points": 19,
+          "form": "DVVDV"
+        },
+        {
+          "pos": 6,
+          "team": "Racing Power FC",
+          "played": 11,
+          "won": 5,
+          "drawn": 2,
+          "lost": 4,
+          "gf": 17,
+          "ga": 16,
+          "points": 17,
+          "form": "DEVVD"
+        },
+        {
+          "pos": 7,
+          "team": "Valadares Gaia FC",
+          "played": 11,
+          "won": 3,
+          "drawn": 2,
+          "lost": 6,
+          "gf": 14,
+          "ga": 18,
+          "points": 11,
+          "form": "VDDED"
+        },
+        {
+          "pos": 8,
+          "team": "CS Marítimo",
+          "played": 11,
+          "won": 2,
+          "drawn": 3,
+          "lost": 6,
+          "gf": 12,
+          "ga": 19,
+          "points": 9,
+          "form": "EDEDV"
+        },
+        {
+          "pos": 9,
+          "team": "Estoril Praia",
+          "played": 11,
+          "won": 2,
+          "drawn": 2,
+          "lost": 7,
+          "gf": 9,
+          "ga": 23,
+          "points": 8,
+          "form": "DEDVD"
+        },
+        {
+          "pos": 10,
+          "team": "Damaiense",
+          "played": 11,
+          "won": 2,
+          "drawn": 1,
+          "lost": 8,
+          "gf": 11,
+          "ga": 22,
+          "points": 7,
+          "form": "DDVDD"
+        },
+        {
+          "pos": 11,
+          "team": "Rio Ave FC",
+          "played": 11,
+          "won": 1,
+          "drawn": 3,
+          "lost": 7,
+          "gf": 8,
+          "ga": 27,
+          "points": 6,
+          "form": "EDDED"
+        },
+        {
+          "pos": 12,
+          "team": "Albergaria",
+          "played": 11,
+          "won": 1,
+          "drawn": 1,
+          "lost": 9,
+          "gf": 6,
+          "ga": 39,
+          "points": 4,
+          "form": "DDDED"
+        }
+      ]
+    },
+    {
+      "id": "liga-lidl-voleibol-fem",
+      "name": "Liga Lidl Voleibol Feminino",
+      "short": "Liga Lidl",
+      "sport": "voleibol",
+      "scope": "nacional",
+      "organizer": "FPV",
+      "season": "2026/27",
+      "sourceUrl": "https://www.fpvoleibol.pt",
+      "results": [
+        {
+          "date": "2026-12-03T18:00:00.000Z",
+          "round": "Jornada 9",
+          "home": "SL Benfica",
+          "away": "Leixões SC",
+          "homeScore": 3,
+          "awayScore": 0,
+          "sets": "25-18, 25-21, 25-16",
+          "venue": "Pavilhão Fidelidade"
+        },
+        {
+          "date": "2026-12-03T17:00:00.000Z",
+          "round": "Jornada 9",
+          "home": "FC Porto",
+          "away": "Clube K",
+          "homeScore": 3,
+          "awayScore": 1,
+          "sets": "25-20, 22-25, 25-19, 25-17",
+          "venue": "Dragão Arena"
+        },
+        {
+          "date": "2026-11-26T18:00:00.000Z",
+          "round": "Jornada 8",
+          "home": "Sporting CP",
+          "away": "SL Benfica",
+          "homeScore": 1,
+          "awayScore": 3,
+          "sets": "20-25, 25-23, 19-25, 22-25",
+          "venue": "Pavilhão João Rocha"
+        }
+      ],
+      "fixtures": [
+        {
+          "date": "2026-12-08T18:00:00.000Z",
+          "round": "Jornada 10",
+          "home": "AVC Famalicão",
+          "away": "SL Benfica",
+          "venue": "Pav. Municipal de Famalicão",
+          "broadcaster": "FPV TV"
+        },
+        {
+          "date": "2026-12-08T16:00:00.000Z",
+          "round": "Jornada 10",
+          "home": "Leixões SC",
+          "away": "FC Porto",
+          "venue": "Pav. Leixões",
+          "broadcaster": "FPV TV"
+        },
+        {
+          "date": "2026-12-15T20:00:00.000Z",
+          "round": "Jornada 11",
+          "home": "SL Benfica",
+          "away": "FC Porto",
+          "venue": "Pavilhão Fidelidade",
+          "broadcaster": "BTV"
+        }
+      ],
+      "standings": [
+        {
+          "pos": 1,
+          "team": "SL Benfica",
+          "played": 9,
+          "won": 9,
+          "lost": 0,
+          "setsFor": 27,
+          "setsAgainst": 4,
+          "points": 26,
+          "form": "VVVVV"
+        },
+        {
+          "pos": 2,
+          "team": "FC Porto",
+          "played": 9,
+          "won": 8,
+          "lost": 1,
+          "setsFor": 25,
+          "setsAgainst": 7,
+          "points": 23,
+          "form": "VVVDV"
+        },
+        {
+          "pos": 3,
+          "team": "Sporting CP",
+          "played": 9,
+          "won": 6,
+          "lost": 3,
+          "setsFor": 21,
+          "setsAgainst": 13,
+          "points": 18,
+          "form": "DVVDV"
+        },
+        {
+          "pos": 4,
+          "team": "Leixões SC",
+          "played": 9,
+          "won": 5,
+          "lost": 4,
+          "setsFor": 18,
+          "setsAgainst": 15,
+          "points": 15,
+          "form": "DVDVV"
+        },
+        {
+          "pos": 5,
+          "team": "Clube K",
+          "played": 9,
+          "won": 5,
+          "lost": 4,
+          "setsFor": 17,
+          "setsAgainst": 16,
+          "points": 14,
+          "form": "DVVDD"
+        },
+        {
+          "pos": 6,
+          "team": "AVC Famalicão",
+          "played": 9,
+          "won": 4,
+          "lost": 5,
+          "setsFor": 15,
+          "setsAgainst": 18,
+          "points": 12,
+          "form": "VDDVD"
+        },
+        {
+          "pos": 7,
+          "team": "Castêlo da Maia GC",
+          "played": 9,
+          "won": 3,
+          "lost": 6,
+          "setsFor": 13,
+          "setsAgainst": 20,
+          "points": 9,
+          "form": "DDVDV"
+        },
+        {
+          "pos": 8,
+          "team": "Vitória SC",
+          "played": 9,
+          "won": 2,
+          "lost": 7,
+          "setsFor": 10,
+          "setsAgainst": 23,
+          "points": 6,
+          "form": "DVDDD"
+        },
+        {
+          "pos": 9,
+          "team": "Esmoriz GC",
+          "played": 9,
+          "won": 2,
+          "lost": 7,
+          "setsFor": 9,
+          "setsAgainst": 24,
+          "points": 5,
+          "form": "VDDDD"
+        },
+        {
+          "pos": 10,
+          "team": "Académica S. Mamede",
+          "played": 9,
+          "won": 1,
+          "lost": 8,
+          "setsFor": 6,
+          "setsAgainst": 21,
+          "points": 3,
+          "form": "DDDVD"
+        }
+      ]
+    },
+    {
+      "id": "uefa-futsal-cl-fem",
+      "name": "UEFA Futsal Champions League Feminina",
+      "short": "UEFA Futsal CL",
+      "sport": "futsal",
+      "scope": "europa",
+      "organizer": "UEFA",
+      "season": "2026/27",
+      "stage": "Ronda principal · Grupo B",
+      "sourceUrl": "https://www.uefa.com",
+      "results": [
+        {
+          "date": "2026-11-18T19:00:00.000Z",
+          "round": "Grupo B · J3",
+          "home": "SL Benfica",
+          "away": "Burela FS",
+          "homeScore": 4,
+          "awayScore": 2,
+          "venue": "Pavilhão Fidelidade"
+        },
+        {
+          "date": "2026-11-17T17:00:00.000Z",
+          "round": "Grupo B · J2",
+          "home": "Kick Off",
+          "away": "SL Benfica",
+          "homeScore": 1,
+          "awayScore": 4,
+          "venue": "Pavilhão Fidelidade"
+        },
+        {
+          "date": "2026-11-15T19:00:00.000Z",
+          "round": "Grupo B · J1",
+          "home": "SL Benfica",
+          "away": "Ternopil",
+          "homeScore": 6,
+          "awayScore": 1,
+          "venue": "Pavilhão Fidelidade"
+        }
+      ],
+      "fixtures": [
+        {
+          "date": "2026-12-28T18:00:00.000Z",
+          "round": "Fase final · Meia-final",
+          "home": "SL Benfica",
+          "away": "A definir",
+          "venue": "A definir",
+          "broadcaster": "UEFA.tv"
+        }
+      ],
+      "standings": [
+        {
+          "pos": 1,
+          "team": "SL Benfica",
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 14,
+          "ga": 4,
+          "points": 9,
+          "form": "VVV"
+        },
+        {
+          "pos": 2,
+          "team": "Burela FS",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "gf": 11,
+          "ga": 6,
+          "points": 6,
+          "form": "VVD"
+        },
+        {
+          "pos": 3,
+          "team": "Kick Off",
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "gf": 6,
+          "ga": 9,
+          "points": 3,
+          "form": "DVD"
+        },
+        {
+          "pos": 4,
+          "team": "Ternopil",
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "gf": 3,
+          "ga": 15,
+          "points": 0,
+          "form": "DDD"
+        }
+      ]
+    },
+    {
+      "id": "cev-volley-fem",
+      "name": "CEV Champions League Volley Feminina",
+      "short": "CEV CL",
+      "sport": "voleibol",
+      "scope": "europa",
+      "organizer": "CEV",
+      "season": "2026/27",
+      "stage": "Fase de grupos · Pool C",
+      "sourceUrl": "https://www.cev.eu",
+      "results": [
+        {
+          "date": "2026-11-28T19:00:00.000Z",
+          "round": "Pool C · J4",
+          "home": "SL Benfica",
+          "away": "Dresdner SC",
+          "homeScore": 3,
+          "awayScore": 1,
+          "sets": "25-21, 23-25, 25-22, 25-19",
+          "venue": "Pavilhão Fidelidade"
+        },
+        {
+          "date": "2026-11-21T19:30:00.000Z",
+          "round": "Pool C · J3",
+          "home": "Vero Volley Milano",
+          "away": "SL Benfica",
+          "homeScore": 3,
+          "awayScore": 0,
+          "sets": "25-17, 25-20, 25-22",
+          "venue": "Allianz Cloud"
+        }
+      ],
+      "fixtures": [
+        {
+          "date": "2026-12-11T19:00:00.000Z",
+          "round": "Pool C · J5",
+          "home": "SL Benfica",
+          "away": "Vero Volley Milano",
+          "venue": "Pavilhão Fidelidade",
+          "broadcaster": "EuroVolley TV"
+        },
+        {
+          "date": "2026-12-18T18:00:00.000Z",
+          "round": "Pool C · J6",
+          "home": "ŁKS Łódź",
+          "away": "SL Benfica",
+          "venue": "Atlas Arena",
+          "broadcaster": "EuroVolley TV"
+        }
+      ],
+      "standings": [
+        {
+          "pos": 1,
+          "team": "Vero Volley Milano",
+          "played": 4,
+          "won": 4,
+          "lost": 0,
+          "setsFor": 12,
+          "setsAgainst": 2,
+          "points": 12,
+          "form": "VVVV"
+        },
+        {
+          "pos": 2,
+          "team": "SL Benfica",
+          "played": 4,
+          "won": 2,
+          "lost": 2,
+          "setsFor": 7,
+          "setsAgainst": 7,
+          "points": 6,
+          "form": "DVDV"
+        },
+        {
+          "pos": 3,
+          "team": "Dresdner SC",
+          "played": 4,
+          "won": 1,
+          "lost": 3,
+          "setsFor": 6,
+          "setsAgainst": 10,
+          "points": 4,
+          "form": "VDDD"
+        },
+        {
+          "pos": 4,
+          "team": "ŁKS Łódź",
+          "played": 4,
+          "won": 1,
+          "lost": 3,
+          "setsFor": 5,
+          "setsAgainst": 11,
+          "points": 2,
+          "form": "DDVD"
+        }
+      ]
+    },
+    {
+      "id": "selecao-futsal-fem",
+      "name": "Seleção Nacional de Futsal Feminino",
+      "short": "Seleção",
+      "sport": "futsal",
+      "scope": "selecao",
+      "organizer": "FPF / UEFA / FIFA",
+      "season": "2026/27",
+      "stage": "Qualificação Europeu · Grupo 2",
+      "sourceUrl": "https://www.fpf.pt",
+      "results": [
+        {
+          "date": "2026-11-14T19:00:00.000Z",
+          "competition": "Qualificação Europeu",
+          "round": "Grupo 2 · J3",
+          "home": "Portugal",
+          "away": "Hungria",
+          "homeScore": 5,
+          "awayScore": 1,
+          "venue": "Pavilhão Multiusos de Gondomar"
+        },
+        {
+          "date": "2026-11-12T17:00:00.000Z",
+          "competition": "Qualificação Europeu",
+          "round": "Grupo 2 · J2",
+          "home": "Suíça",
+          "away": "Portugal",
+          "homeScore": 1,
+          "awayScore": 6,
+          "venue": "Pavilhão Multiusos de Gondomar"
+        },
+        {
+          "date": "2026-11-11T19:00:00.000Z",
+          "competition": "Qualificação Europeu",
+          "round": "Grupo 2 · J1",
+          "home": "Portugal",
+          "away": "Eslováquia",
+          "homeScore": 4,
+          "awayScore": 0,
+          "venue": "Pavilhão Multiusos de Gondomar"
+        },
+        {
+          "date": "2026-10-20T18:00:00.000Z",
+          "competition": "Amigável",
+          "round": "Particular",
+          "home": "Espanha",
+          "away": "Portugal",
+          "homeScore": 2,
+          "awayScore": 2,
+          "venue": "Pabellón de Guadalajara"
+        }
+      ],
+      "fixtures": [
+        {
+          "date": "2026-12-24T18:00:00.000Z",
+          "competition": "Amigável",
+          "round": "Particular",
+          "home": "Portugal",
+          "away": "Itália",
+          "venue": "Pavilhão de Odivelas",
+          "broadcaster": "Canal 11"
+        },
+        {
+          "date": "2026-12-26T18:00:00.000Z",
+          "competition": "Amigável",
+          "round": "Particular",
+          "home": "Portugal",
+          "away": "Itália",
+          "venue": "Pavilhão de Sines",
+          "broadcaster": "Canal 11"
+        },
+        {
+          "date": "2027-02-17T19:00:00.000Z",
+          "competition": "Europeu",
+          "round": "Fase final · Meia-final",
+          "home": "Portugal",
+          "away": "A definir",
+          "venue": "A definir",
+          "broadcaster": "RTP / UEFA.tv"
+        },
+        {
+          "date": "2027-05-13T18:00:00.000Z",
+          "competition": "Mundial",
+          "round": "Qualificação · Ronda de elite",
+          "home": "Portugal",
+          "away": "A definir",
+          "venue": "A definir",
+          "broadcaster": null
+        }
+      ],
+      "standings": [
+        {
+          "pos": 1,
+          "team": "Portugal",
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "gf": 15,
+          "ga": 2,
+          "points": 9,
+          "form": "VVV"
+        },
+        {
+          "pos": 2,
+          "team": "Hungria",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "gf": 9,
+          "ga": 6,
+          "points": 6,
+          "form": "VVD"
+        },
+        {
+          "pos": 3,
+          "team": "Eslováquia",
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "gf": 5,
+          "ga": 10,
+          "points": 3,
+          "form": "DVD"
+        },
+        {
+          "pos": 4,
+          "team": "Suíça",
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "gf": 3,
+          "ga": 14,
+          "points": 0,
+          "form": "DDD"
+        }
+      ]
+    }
+  ]
+}

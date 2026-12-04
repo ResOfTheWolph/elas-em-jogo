@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Elas em Jogo — Desporto Feminino em Tempo Real</title>
+  <meta name="description" content="Resultados, próximos jogos e classificações do desporto feminino: SL Benfica, Liga Placard Futsal, Liga BPI, Liga Lidl Voleibol, competições europeias e Seleção Nacional de Futsal Feminino." />
+  <meta name="theme-color" content="#F8F9FB" />
+  <meta property="og:title" content="Elas em Jogo — Desporto Feminino em Tempo Real" />
+  <meta property="og:description" content="Futsal, futebol e voleibol feminino: resultados, calendário e classificações atualizados." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234FC3D1'/%3E%3Cstop offset='1' stop-color='%23D21F3C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M18 42c8-16 20-22 28-20' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='22' r='5' fill='white'/%3E%3C/svg%3E" />
+
+  <!-- Tipografia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            perola: '#F8F9FB',
+            gelo: '#EEF2F6',
+            ink: { DEFAULT: '#0F1B2A', 2: '#4A5A6E', 3: '#8593A6' },
+            encarnado: { DEFAULT: '#D21F3C', soft: '#FCE9ED' },
+            petroleo: { DEFAULT: '#0E5E6F', soft: '#E4F4F6' },
+            ciano: '#4FC3D1',
+            ouro: '#C9A44C',
+            prata: '#A9B3BF',
+          },
+          boxShadow: {
+            aero: '0 1px 2px rgba(15,27,42,.04), 0 24px 48px -28px rgba(14,94,111,.30)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+
+<body class="font-sans text-ink bg-perola antialiased">
+  <div class="aura" aria-hidden="true"></div>
+  <a href="#conteudo" class="skip-link">Saltar para o conteúdo</a>
+
+  <!-- ═════════════════════════════ CABEÇALHO ═════════════════════════════ -->
+  <header class="site-header">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 group" aria-label="Elas em Jogo — início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="w-5 h-5"><path d="M14 44c9-18 22-25 32-22" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="46" cy="21" r="6" fill="currentColor"/></svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-[15px] font-extrabold tracking-tight whitespace-nowrap">Elas em Jogo</span>
+          <span class="hidden sm:block text-[11px] font-medium text-ink-3 tracking-wide uppercase">Desporto feminino · tempo real</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button id="status-pill" type="button" class="status-pill" data-state="loading" aria-live="polite" title="Estado dos dados">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">A carregar…</span>
+        </button>
+        <button id="refresh-btn" type="button" class="icon-btn" aria-label="Atualizar dados">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ═════════════════════════════ HERO ═════════════════════════════ -->
+    <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-8">
+      <svg class="aero-lines" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 300 C 300 180, 600 360, 1220 120" />
+        <path d="M-20 340 C 320 230, 640 390, 1220 170" />
+        <path d="M-20 380 C 340 280, 680 420, 1220 220" />
+      </svg>
+
+      <div class="relative grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Portugal &amp; Europa · Época 2026/27
+          </p>
+          <h1 class="mt-4 text-[2.35rem] leading-[1.05] sm:text-6xl font-extrabold tracking-tight">
+            Elas em jogo.<br />
+            <span class="text-gradient">Cada resultado,<br class="sm:hidden" /> em tempo real.</span>
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-ink-2 max-w-xl">
+            Futsal, futebol e voleibol feminino num só lugar — do SL Benfica à Seleção Nacional,
+            das ligas portuguesas às competições europeias.
+          </p>
+
+          <dl class="mt-7 grid grid-cols-3 gap-3 max-w-lg">
+            <div class="stat-chip"><dt>Competições</dt><dd id="stat-comps">—</dd></div>
+            <div class="stat-chip"><dt>Jogos · 7 dias</dt><dd id="stat-week">—</dd></div>
+            <div class="stat-chip"><dt>Atualizado</dt><dd id="stat-updated">—</dd></div>
+          </dl>
+        </div>
+
+        <!-- Cartão "Próximo jogo" SL Benfica -->
+        <div class="lg:col-span-6 reveal" style="--reveal-delay: 120ms">
+          <article id="next-match" class="glass next-card" aria-labelledby="next-title">
+            <div class="skeleton h-6 w-40 mb-6"></div>
+            <div class="skeleton h-20 w-full mb-6"></div>
+            <div class="skeleton h-16 w-full"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════ AGENDA 7 DIAS ═════════════════════════════ -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-6 reveal" aria-labelledby="agenda-title">
+      <div class="flex items-end justify-between mb-3">
+        <h2 id="agenda-title" class="section-title">Agenda · próximos 7 dias</h2>
+        <span class="text-xs text-ink-3 hidden sm:block">Deslize para ver mais →</span>
+      </div>
+      <div id="agenda" class="agenda-track" tabindex="0" aria-label="Jogos dos próximos 7 dias">
+        <div class="skeleton agenda-item"></div><div class="skeleton agenda-item"></div><div class="skeleton agenda-item"></div><div class="skeleton agenda-item"></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════ SEPARADORES ═════════════════════════════ -->
+    <div class="tabs-wrap">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="tabs" role="tablist" aria-label="Secções">
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button class="tab" role="tab" id="tab-benfica" aria-controls="panel-benfica" aria-selected="true" data-tab="benfica">
+            <span class="tab-dot bg-encarnado"></span>SL Benfica
+          </button>
+          <button class="tab" role="tab" id="tab-nacionais" aria-controls="panel-nacionais" aria-selected="false" tabindex="-1" data-tab="nacionais">
+            <span class="tab-dot bg-petroleo"></span>Nacionais
+          </button>
+          <button class="tab" role="tab" id="tab-europa" aria-controls="panel-europa" aria-selected="false" tabindex="-1" data-tab="europa">
+            <span class="tab-dot bg-ciano"></span>Europa
+          </button>
+          <button class="tab" role="tab" id="tab-selecao" aria-controls="panel-selecao" aria-selected="false" tabindex="-1" data-tab="selecao">
+            <span class="tab-dot bg-ouro"></span>Seleção
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 min-h-[60vh]">
+      <section id="panel-benfica" class="panel" role="tabpanel" aria-labelledby="tab-benfica" tabindex="0">
+        <div class="skeleton h-10 w-72 mb-6"></div>
+        <div class="grid md:grid-cols-2 gap-6"><div class="skeleton h-96"></div><div class="skeleton h-96"></div></div>
+      </section>
+      <section id="panel-nacionais" class="panel" role="tabpanel" aria-labelledby="tab-nacionais" tabindex="0" hidden></section>
+      <section id="panel-europa" class="panel" role="tabpanel" aria-labelledby="tab-europa" tabindex="0" hidden></section>
+      <section id="panel-selecao" class="panel" role="tabpanel" aria-labelledby="tab-selecao" tabindex="0" hidden></section>
+    </div>
+  </main>
+
+  <!-- ═════════════════════════════ RODAPÉ ═════════════════════════════ -->
+  <footer class="border-t border-ink/5 mt-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid gap-6 sm:grid-cols-2 text-sm text-ink-2">
+      <div>
+        <p class="font-bold text-ink">Elas em Jogo</p>
+        <p class="mt-2 max-w-md">Agregador independente de informação desportiva. Sem afiliação ao SL Benfica, FPF, FPV, UEFA, CEV ou FIFA. Confirme sempre horários e transmissões nas fontes oficiais.</p>
+      </div>
+      <div class="sm:text-right">
+        <p class="font-semibold text-ink">Fontes de referência</p>
+        <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 sm:justify-end">
+          <a class="link" href="https://www.fpf.pt" target="_blank" rel="noopener">FPF</a>
+          <a class="link" href="https://www.fpvoleibol.pt" target="_blank" rel="noopener">FPV</a>
+          <a class="link" href="https://www.uefa.com" target="_blank" rel="noopener">UEFA</a>
+          <a class="link" href="https://www.cev.eu" target="_blank" rel="noopener">CEV</a>
+          <a class="link" href="https://www.slbenfica.pt" target="_blank" rel="noopener">SL Benfica</a>
+        </p>
+        <p id="footer-meta" class="mt-3 text-xs text-ink-3"></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
