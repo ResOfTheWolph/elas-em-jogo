@@ -182,7 +182,7 @@ a:hover .brand-mark { transform: rotate(-8deg) scale(1.04); }
 .cd-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
 .cd-live { color: var(--encarnado); }
 
-.segmented {
+.segmented { flex-wrap: wrap;
   display: inline-flex; padding: 3px; border-radius: 999px;
   background: rgba(238,242,246,.9); box-shadow: inset 0 0 0 1px var(--line);
 }

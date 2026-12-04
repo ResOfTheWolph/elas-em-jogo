@@ -3,7 +3,7 @@
  * ------------------------------------------------------------------
  *  - Carrega dados.json (ficheiro estático, atualizado à mão no GitHub). Custo: zero.
  *  - Navegação por separadores e filtros sem recarregar a página (hash routing).
- *  - Contagem decrescente para o próximo jogo do SL Benfica (futsal/voleibol).
+ *  - Contagem decrescente para o próximo jogo do SL Benfica (futebol/futsal/voleibol).
  */
 // ─────────────────────────────── Configuração ───────────────────────────────
 const DATA_URL = 'dados.json';
@@ -13,6 +13,7 @@ const TZ = 'Europe/Lisbon';
 const HL = /benfica|portugal/i; // equipas em destaque (encarnado)
 const BENFICA = /benfica/i;
 const TABS = ['benfica', 'nacionais', 'europa', 'selecao'];
+const BENFICA_SPORTS = ['futebol', 'futsal', 'voleibol'];
 
 const state = {
   data: null,
@@ -292,11 +293,11 @@ function chips(group, options, active, { red = false } = {}) {
 
 // ─────────────────────────────── Próximo jogo (hero) ───────────────────────────────
 function pickNextBenfica() {
-  const futsal = upcoming(teamMatches(BENFICA, 'futsal', 'fixtures'))[0] ?? null;
-  const volei = upcoming(teamMatches(BENFICA, 'voleibol', 'fixtures'))[0] ?? null;
-  if (state.nextSport === 'futsal') return futsal;
-  if (state.nextSport === 'voleibol') return volei;
-  return [futsal, volei].filter(Boolean).sort((a, b) => ts(a.date) - ts(b.date))[0] ?? null;
+  const next = Object.fromEntries(
+    BENFICA_SPORTS.map((sp) => [sp, upcoming(teamMatches(BENFICA, sp, 'fixtures'))[0] ?? null]),
+  );
+  if (state.nextSport !== 'auto') return next[state.nextSport] ?? null;
+  return Object.values(next).filter(Boolean).sort((a, b) => ts(a.date) - ts(b.date))[0] ?? null;
 }
 
 function renderNextMatch() {
@@ -306,7 +307,7 @@ function renderNextMatch() {
 
   const seg = `
     <div class="segmented" role="group" aria-label="Modalidade do próximo jogo">
-      ${[['auto', 'Próximo'], ['futsal', 'Futsal'], ['voleibol', 'Voleibol']]
+      ${[['auto', 'Próximo'], ['futebol', 'Futebol'], ['futsal', 'Futsal'], ['voleibol', 'Voleibol']]
         .map(([v, l]) => `<button type="button" data-action="next-sport" data-value="${v}" aria-pressed="${state.nextSport === v}">${l}</button>`)
         .join('')}
     </div>`;
@@ -437,8 +438,8 @@ function renderAgenda() {
 // ─────────────────────────────── Painéis ───────────────────────────────
 function renderBenfica() {
   const f = state.filters.benfica;
-  const sports = f === 'todos' ? ['futsal', 'voleibol'] : [f];
-  const national = { futsal: 'liga-placard-futsal-fem', voleibol: 'liga-lidl-voleibol-fem' };
+  const sports = f === 'todos' ? BENFICA_SPORTS : [f];
+  const national = { futebol: 'liga-bpi', futsal: 'liga-placard-futsal-fem', voleibol: 'liga-lidl-voleibol-fem' };
   const europe = { futsal: 'uefa-futsal-cl-fem', voleibol: 'cev-volley-fem' };
 
   const sportCard = (sport) => {
@@ -487,15 +488,16 @@ function renderBenfica() {
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="section-title text-encarnado">Destaque principal</p>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight">SL Benfica · Futsal &amp; Voleibol Feminino</h2>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight">SL Benfica · Futebol, Futsal &amp; Voleibol Feminino</h2>
       </div>
       ${chips('benfica', [
         { id: 'todos', label: 'Todos' },
+        { id: 'futebol', label: 'Futebol', icon: sportIcon('futebol') },
         { id: 'futsal', label: 'Futsal', icon: sportIcon('futsal') },
         { id: 'voleibol', label: 'Voleibol', icon: sportIcon('voleibol') },
       ], f, { red: true })}
     </div>
-    <div class="mt-6 grid ${sports.length > 1 ? 'md:grid-cols-2' : ''} gap-6">${sports.map(sportCard).join('')}</div>
+    <div class="mt-6 grid ${sports.length > 2 ? 'md:grid-cols-2 xl:grid-cols-3' : sports.length > 1 ? 'md:grid-cols-2' : ''} gap-6">${sports.map(sportCard).join('')}</div>
     <h3 class="mt-10 mb-4 section-title">Classificações</h3>
     <div class="grid lg:grid-cols-2 gap-6">${tables}</div>`;
 }
