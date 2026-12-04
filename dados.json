@@ -1,15 +1,15 @@
 {
   "meta": {
-    "updatedAt": "2026-12-04T20:32:25Z",
+    "updatedAt": "2026-12-04T20:34:09Z",
     "updatedBy": "Elas em Jogo",
-    "note": "Futsal, voleibol e Liga BPI com dados reais. Europa e Seleção por atualizar.",
+    "note": "Futsal, voleibol, Liga BPI e Seleção com dados reais. Competições europeias por atualizar.",
     "sections": {
       "liga-placard-futsal-fem": "real",
       "liga-bpi": "real",
       "liga-lidl-voleibol-fem": "real",
       "uefa-futsal-cl-fem": "demo",
       "cev-volley-fem": "demo",
-      "selecao-futsal-fem": "demo"
+      "selecao-futsal-fem": "real"
     },
     "sources": {
       "liga-placard-futsal-fem": [
@@ -23,6 +23,10 @@
       "liga-bpi": [
         "https://resultados.fpf.pt/Competition/Details?competitionId=29839&seasonId=106",
         "https://www.zerozero.pt/competicao/liga-portuguesa-feminina"
+      ],
+      "selecao-futsal-fem": [
+        "https://www.uefa.com/womensfutsaleuro/",
+        "https://www.fpf.pt/pt/selecoes/futsal-feminino/selecao-a"
       ]
     }
   },
@@ -735,90 +739,83 @@
       "short": "Seleção",
       "sport": "futsal",
       "scope": "selecao",
-      "organizer": "FPF / UEFA / FIFA",
+      "organizer": "FPF · UEFA · FIFA",
       "season": "2026/27",
-      "stage": "Qualificação Europeu · Grupo 2",
-      "sourceUrl": "https://www.fpf.pt",
+      "stage": "Apurada para o Europeu 2027 (Osijek, Croácia, 14–21 mar.) · sorteio da fase final a 11 dez. · Tabela: Ronda de Elite, Grupo 1",
+      "sourceUrl": "https://www.fpf.pt/pt/selecoes/futsal-feminino/selecao-a",
       "results": [
         {
-          "date": "2026-11-14T19:00:00.000Z",
-          "competition": "Qualificação Europeu",
-          "round": "Grupo 2 · J3",
-          "home": "Portugal",
-          "away": "Hungria",
-          "homeScore": 5,
+          "date": "2026-11-24T22:30:00Z",
+          "competition": "Amigável",
+          "round": "Particular",
+          "home": "Brasil",
+          "away": "Portugal",
+          "homeScore": 0,
           "awayScore": 1,
-          "venue": "Pavilhão Multiusos de Gondomar"
+          "venue": "Arena Albertina Salmon, Paranaguá"
         },
         {
-          "date": "2026-11-12T17:00:00.000Z",
-          "competition": "Qualificação Europeu",
-          "round": "Grupo 2 · J2",
-          "home": "Suíça",
+          "date": "2026-11-22T20:00:00Z",
+          "competition": "Amigável",
+          "round": "Particular",
+          "home": "Brasil",
           "away": "Portugal",
           "homeScore": 1,
-          "awayScore": 6,
-          "venue": "Pavilhão Multiusos de Gondomar"
-        },
-        {
-          "date": "2026-11-11T19:00:00.000Z",
-          "competition": "Qualificação Europeu",
-          "round": "Grupo 2 · J1",
-          "home": "Portugal",
-          "away": "Eslováquia",
-          "homeScore": 4,
           "awayScore": 0,
-          "venue": "Pavilhão Multiusos de Gondomar"
+          "venue": "Arena Albertina Salmon, Paranaguá"
         },
         {
-          "date": "2026-10-20T18:00:00.000Z",
-          "competition": "Amigável",
-          "round": "Particular",
-          "home": "Espanha",
-          "away": "Portugal",
+          "date": "2026-10-11T18:00:00Z",
+          "competition": "Qualificação Europeu",
+          "round": "Ronda de Elite · Grupo 1 · J3",
+          "home": "Portugal",
+          "away": "Finlândia",
+          "homeScore": 3,
+          "awayScore": 0,
+          "venue": "Oliveira de Azeméis"
+        },
+        {
+          "date": "2026-10-09T18:00:00Z",
+          "competition": "Qualificação Europeu",
+          "round": "Ronda de Elite · Grupo 1 · J2",
+          "home": "Portugal",
+          "away": "Chéquia",
+          "homeScore": 5,
+          "awayScore": 0,
+          "venue": "Oliveira de Azeméis"
+        },
+        {
+          "date": "2026-10-08T18:00:00Z",
+          "competition": "Qualificação Europeu",
+          "round": "Ronda de Elite · Grupo 1 · J1",
+          "home": "Portugal",
+          "away": "Países Baixos",
           "homeScore": 2,
-          "awayScore": 2,
-          "venue": "Pabellón de Guadalajara"
-        }
-      ],
-      "fixtures": [
+          "awayScore": 0,
+          "venue": "Oliveira de Azeméis"
+        },
         {
-          "date": "2026-12-24T18:00:00.000Z",
+          "date": "2026-09-09T19:00:00Z",
           "competition": "Amigável",
           "round": "Particular",
           "home": "Portugal",
-          "away": "Itália",
-          "venue": "Pavilhão de Odivelas",
-          "broadcaster": "Canal 11"
+          "away": "França",
+          "homeScore": 5,
+          "awayScore": 1,
+          "venue": "Cidade do Futebol, Oeiras"
         },
         {
-          "date": "2026-12-26T18:00:00.000Z",
+          "date": "2026-09-08T19:00:00Z",
           "competition": "Amigável",
           "round": "Particular",
           "home": "Portugal",
-          "away": "Itália",
-          "venue": "Pavilhão de Sines",
-          "broadcaster": "Canal 11"
-        },
-        {
-          "date": "2027-02-17T19:00:00.000Z",
-          "competition": "Europeu",
-          "round": "Fase final · Meia-final",
-          "home": "Portugal",
-          "away": "A definir",
-          "venue": "A definir",
-          "broadcaster": "RTP / UEFA.tv"
-        },
-        {
-          "date": "2027-05-13T18:00:00.000Z",
-          "competition": "Mundial",
-          "round": "Qualificação · Ronda de elite",
-          "home": "Portugal",
-          "away": "A definir",
-          "venue": "A definir",
-          "broadcaster": null
+          "away": "França",
+          "homeScore": 4,
+          "awayScore": 1,
+          "venue": "Cidade do Futebol, Oeiras"
         }
       ],
+      "fixtures": [],
       "standings": [
         {
           "pos": 1,
@@ -827,46 +824,22 @@
           "won": 3,
           "drawn": 0,
           "lost": 0,
-          "gf": 15,
-          "ga": 2,
+          "gf": 10,
+          "ga": 0,
           "points": 9,
           "form": "VVV"
         },
         {
           "pos": 2,
-          "team": "Hungria",
+          "team": "Finlândia",
           "played": 3,
           "won": 2,
           "drawn": 0,
           "lost": 1,
-          "gf": 9,
-          "ga": 6,
+          "gf": 4,
+          "ga": 3,
           "points": 6,
           "form": "VVD"
-        },
-        {
-          "pos": 3,
-          "team": "Eslováquia",
-          "played": 3,
-          "won": 1,
-          "drawn": 0,
-          "lost": 2,
-          "gf": 5,
-          "ga": 10,
-          "points": 3,
-          "form": "DVD"
-        },
-        {
-          "pos": 4,
-          "team": "Suíça",
-          "played": 3,
-          "won": 0,
-          "drawn": 0,
-          "lost": 3,
-          "gf": 3,
-          "ga": 14,
-          "points": 0,
-          "form": "DDD"
         }
       ]
     }
