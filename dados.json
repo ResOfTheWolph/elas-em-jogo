@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updatedAt": "2026-12-04T20:29:06Z",
+    "updatedAt": "2026-12-04T20:32:25Z",
     "updatedBy": "Elas em Jogo",
-    "note": "Futsal e voleibol (SL Benfica) com dados reais. Restantes competições em demonstração.",
+    "note": "Futsal, voleibol e Liga BPI com dados reais. Europa e Seleção por atualizar.",
     "sections": {
       "liga-placard-futsal-fem": "real",
-      "liga-bpi": "demo",
+      "liga-bpi": "real",
       "liga-lidl-voleibol-fem": "real",
       "uefa-futsal-cl-fem": "demo",
       "cev-volley-fem": "demo",
@@ -19,6 +19,10 @@
       "liga-lidl-voleibol-fem": [
         "https://fpv-web.dataproject.com/CompetitionStandings.aspx?ID=145",
         "https://www.slbenfica.pt"
+      ],
+      "liga-bpi": [
+        "https://resultados.fpf.pt/Competition/Details?competitionId=29839&seasonId=106",
+        "https://www.zerozero.pt/competicao/liga-portuguesa-feminina"
       ]
     }
   },
@@ -293,74 +297,99 @@
     },
     {
       "id": "liga-bpi",
-      "name": "Liga BPI",
+      "name": "Liga BPI (Futebol)",
       "short": "Liga BPI",
       "sport": "futebol",
       "scope": "nacional",
       "organizer": "FPF",
       "season": "2026/27",
-      "sourceUrl": "https://www.fpf.pt",
+      "sourceUrl": "https://resultados.fpf.pt/Competition/Details?competitionId=29839&seasonId=106",
       "results": [
         {
-          "date": "2026-12-02T15:00:00.000Z",
-          "round": "Jornada 11",
-          "home": "SL Benfica",
-          "away": "SC Braga",
+          "date": "2026-11-23T12:00:00Z",
+          "round": "Jornada 7",
+          "home": "SC Braga",
+          "away": "SL Benfica",
+          "homeScore": 1,
+          "awayScore": 2,
+          "venue": "Estádio Amélia Morais"
+        },
+        {
+          "date": "2026-11-22T12:00:00Z",
+          "round": "Jornada 7",
+          "home": "FC Porto",
+          "away": "Sporting CP",
+          "homeScore": 5,
+          "awayScore": 1,
+          "venue": "Estádio Luís Filipe Menezes"
+        },
+        {
+          "date": "2026-11-22T12:00:00Z",
+          "round": "Jornada 7",
+          "home": "Valadares Gaia",
+          "away": "SCU Torreense",
+          "homeScore": 1,
+          "awayScore": 0,
+          "venue": "Estádio Dr. Jorge Sampaio"
+        },
+        {
+          "date": "2026-11-22T12:00:00Z",
+          "round": "Jornada 7",
+          "home": "Racing Power",
+          "away": "CS Marítimo",
+          "homeScore": 3,
+          "awayScore": 0,
+          "venue": "Complexo Municipal de Atletismo de Setúbal"
+        },
+        {
+          "date": "2026-11-20T12:00:00Z",
+          "round": "Jornada 7",
+          "home": "Rio Ave",
+          "away": "Vitória SC",
           "homeScore": 2,
           "awayScore": 0,
-          "venue": "Benfica Campus"
-        },
-        {
-          "date": "2026-12-02T11:00:00.000Z",
-          "round": "Jornada 11",
-          "home": "Racing Power FC",
-          "away": "Sporting CP",
-          "homeScore": 0,
-          "awayScore": 3,
-          "venue": "Est. Municipal da Amora"
-        },
-        {
-          "date": "2026-12-02T15:00:00.000Z",
-          "round": "Jornada 11",
-          "home": "FC Porto",
-          "away": "SCU Torreense",
-          "homeScore": 2,
-          "awayScore": 1,
-          "venue": "Est. Jorge Sampaio"
-        },
-        {
-          "date": "2026-11-25T15:00:00.000Z",
-          "round": "Jornada 10",
-          "home": "Valadares Gaia FC",
-          "away": "SL Benfica",
-          "homeScore": 0,
-          "awayScore": 4,
-          "venue": "Est. Municipal de Valadares"
+          "venue": "Estádio do Rio Ave FC"
         }
       ],
       "fixtures": [
         {
-          "date": "2026-12-09T15:00:00.000Z",
-          "round": "Jornada 12",
+          "date": "2026-12-20T15:00:00Z",
+          "round": "Jornada 8",
+          "home": "SL Benfica",
+          "away": "Valadares Gaia",
+          "venue": "Benfica Campus",
+          "broadcaster": null
+        },
+        {
+          "date": "2026-12-20T15:00:00Z",
+          "round": "Jornada 8",
           "home": "Sporting CP",
-          "away": "SL Benfica",
-          "venue": "Est. Aurélio Pereira",
-          "broadcaster": "Canal 11"
+          "away": "Racing Power",
+          "venue": "Academia Cristiano Ronaldo",
+          "broadcaster": null
         },
         {
-          "date": "2026-12-09T11:00:00.000Z",
-          "round": "Jornada 12",
-          "home": "SC Braga",
+          "date": "2026-12-20T15:00:00Z",
+          "round": "Jornada 8",
+          "home": "SCU Torreense",
           "away": "FC Porto",
-          "venue": "Cidade Desportiva SC Braga",
-          "broadcaster": "Canal 11"
+          "venue": "Estádio Nacional",
+          "broadcaster": null
         },
         {
-          "date": "2026-12-09T15:00:00.000Z",
-          "round": "Jornada 12",
+          "date": "2026-12-20T15:00:00Z",
+          "round": "Jornada 8",
+          "home": "SC Braga",
+          "away": "Vitória SC",
+          "venue": "Estádio Amélia Morais",
+          "broadcaster": null
+        },
+        {
+          "date": "2026-12-20T15:00:00Z",
+          "round": "Jornada 8",
           "home": "CS Marítimo",
-          "away": "Racing Power FC",
-          "venue": "Complexo do Marítimo",
+          "away": "Rio Ave",
+          "venue": "Campo da Imaculada Conceição",
           "broadcaster": null
         }
       ],
@@ -368,148 +397,125 @@
         {
           "pos": 1,
           "team": "SL Benfica",
-          "played": 11,
-          "won": 10,
-          "drawn": 1,
+          "played": 6,
+          "won": 6,
+          "drawn": 0,
           "lost": 0,
-          "gf": 38,
-          "ga": 5,
-          "points": 31,
-          "form": "VVVVV"
+          "gf": 16,
+          "ga": 2,
+          "points": 18,
+          "form": null
         },
         {
           "pos": 2,
-          "team": "Sporting CP",
-          "played": 11,
-          "won": 9,
-          "drawn": 1,
-          "lost": 1,
-          "gf": 30,
-          "ga": 7,
-          "points": 28,
-          "form": "VVEVV"
+          "team": "FC Porto",
+          "played": 7,
+          "won": 3,
+          "drawn": 4,
+          "lost": 0,
+          "gf": 12,
+          "ga": 5,
+          "points": 13,
+          "form": null
         },
         {
           "pos": 3,
-          "team": "SC Braga",
-          "played": 11,
-          "won": 8,
+          "team": "Sporting CP",
+          "played": 7,
+          "won": 4,
           "drawn": 1,
           "lost": 2,
-          "gf": 26,
-          "ga": 10,
-          "points": 25,
-          "form": "DVVVV"
+          "gf": 14,
+          "ga": 12,
+          "points": 13,
+          "form": null
         },
         {
           "pos": 4,
-          "team": "FC Porto",
-          "played": 11,
-          "won": 7,
-          "drawn": 2,
-          "lost": 2,
-          "gf": 24,
-          "ga": 12,
-          "points": 23,
-          "form": "VEVDV"
+          "team": "Valadares Gaia",
+          "played": 7,
+          "won": 4,
+          "drawn": 0,
+          "lost": 3,
+          "gf": 9,
+          "ga": 7,
+          "points": 12,
+          "form": null
         },
         {
           "pos": 5,
           "team": "SCU Torreense",
-          "played": 11,
-          "won": 6,
-          "drawn": 1,
-          "lost": 4,
-          "gf": 18,
-          "ga": 15,
-          "points": 19,
-          "form": "DVVDV"
+          "played": 7,
+          "won": 4,
+          "drawn": 0,
+          "lost": 3,
+          "gf": 19,
+          "ga": 5,
+          "points": 12,
+          "form": null
         },
         {
           "pos": 6,
-          "team": "Racing Power FC",
-          "played": 11,
-          "won": 5,
+          "team": "SC Braga",
+          "played": 7,
+          "won": 3,
           "drawn": 2,
-          "lost": 4,
-          "gf": 17,
-          "ga": 16,
-          "points": 17,
-          "form": "DEVVD"
+          "lost": 2,
+          "gf": 10,
+          "ga": 6,
+          "points": 11,
+          "form": null
         },
         {
           "pos": 7,
-          "team": "Valadares Gaia FC",
-          "played": 11,
-          "won": 3,
+          "team": "Racing Power",
+          "played": 7,
+          "won": 2,
           "drawn": 2,
-          "lost": 6,
-          "gf": 14,
-          "ga": 18,
-          "points": 11,
-          "form": "VDDED"
+          "lost": 3,
+          "gf": 5,
+          "ga": 7,
+          "points": 8,
+          "form": null
         },
         {
           "pos": 8,
-          "team": "CS Marítimo",
-          "played": 11,
-          "won": 2,
-          "drawn": 3,
-          "lost": 6,
-          "gf": 12,
-          "ga": 19,
-          "points": 9,
-          "form": "EDEDV"
+          "team": "Rio Ave",
+          "played": 7,
+          "won": 1,
+          "drawn": 2,
+          "lost": 4,
+          "gf": 3,
+          "ga": 8,
+          "points": 5,
+          "form": null
         },
         {
           "pos": 9,
-          "team": "Estoril Praia",
-          "played": 11,
-          "won": 2,
-          "drawn": 2,
-          "lost": 7,
-          "gf": 9,
-          "ga": 23,
-          "points": 8,
-          "form": "DEDVD"
+          "team": "Vitória SC",
+          "played": 6,
+          "won": 1,
+          "drawn": 1,
+          "lost": 4,
+          "gf": 2,
+          "ga": 10,
+          "points": 4,
+          "form": null
         },
         {
           "pos": 10,
-          "team": "Damaiense",
-          "played": 11,
-          "won": 2,
-          "drawn": 1,
-          "lost": 8,
-          "gf": 11,
-          "ga": 22,
-          "points": 7,
-          "form": "DDVDD"
-        },
-        {
-          "pos": 11,
-          "team": "Rio Ave FC",
-          "played": 11,
-          "won": 1,
-          "drawn": 3,
+          "team": "CS Marítimo",
+          "played": 7,
+          "won": 0,
+          "drawn": 0,
           "lost": 7,
-          "gf": 8,
-          "ga": 27,
-          "points": 6,
-          "form": "EDDED"
-        },
-        {
-          "pos": 12,
-          "team": "Albergaria",
-          "played": 11,
-          "won": 1,
-          "drawn": 1,
-          "lost": 9,
-          "gf": 6,
-          "ga": 39,
-          "points": 4,
-          "form": "DDDED"
+          "gf": 2,
+          "ga": 30,
+          "points": 0,
+          "form": null
         }
-      ]
+      ],
+      "stage": "1.ª fase · 10 equipas · 18 jornadas"
     },
     {
       "id": "liga-lidl-voleibol-fem",
