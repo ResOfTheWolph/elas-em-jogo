@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Elas em Jogo — Desporto Feminino em Tempo Real</title>
   <meta name="description" content="Resultados, próximos jogos e classificações do desporto feminino: SL Benfica, Liga Placard Futsal, Liga BPI, Liga Lidl Voleibol, competições europeias e Seleção Nacional de Futsal Feminino." />
-  <meta name="theme-color" content="#F8F9FB" />
+  <meta name="theme-color" content="#DCEAF0" />
   <meta property="og:title" content="Elas em Jogo — Desporto Feminino em Tempo Real" />
   <meta property="og:description" content="Futsal, futebol e voleibol feminino: resultados, calendário e classificações atualizados." />
   <meta property="og:type" content="website" />
@@ -40,11 +40,13 @@
       },
     };
   </script>
-  <link rel="stylesheet" href="assets/styles.css" />
+  <!-- Carrega sempre a versão mais recente do CSS/JS (o GitHub Pages guarda ficheiros em cache 10 min) -->
+  <script>document.write('<link rel="stylesheet" href="assets/styles.css?v=' + Date.now() + '">');</script>
+  <noscript><link rel="stylesheet" href="assets/styles.css" /></noscript>
 </head>
 
-<body class="font-sans text-ink bg-perola antialiased">
-  <div class="aura" aria-hidden="true"></div>
+<body class="font-sans text-ink antialiased">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
   <a href="#conteudo" class="skip-link">Saltar para o conteúdo</a>
 
   <!-- ═════════════════════════════ CABEÇALHO ═════════════════════════════ -->
@@ -180,6 +182,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="assets/app.js"></script>
+  <script type="module">import('./assets/app.js?v=' + Date.now());</script>
 </body>
 </html>

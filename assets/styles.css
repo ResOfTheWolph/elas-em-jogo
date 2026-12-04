@@ -378,3 +378,104 @@ a:hover .brand-mark { transform: rotate(-8deg) scale(1.04); }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   TEMA AERO VÍTREO v2 — fundo aurora + cartões de vidro translúcido
+   (sobrepõe as regras acima)
+   ═══════════════════════════════════════════════════════════════ */
+html { background: #dce8ee; }
+body { background: transparent; }
+
+.aura {
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 720px at 8% -12%, rgba(79,195,209,.55), transparent 60%),
+    radial-gradient(900px 620px at 100% 0%, rgba(210,31,60,.26), transparent 62%),
+    radial-gradient(1000px 720px at 78% 105%, rgba(201,164,76,.32), transparent 60%),
+    radial-gradient(900px 760px at -5% 100%, rgba(14,94,111,.38), transparent 62%),
+    linear-gradient(160deg, #e2f0f4 0%, #d9e5ee 48%, #ebe4ec 100%);
+}
+/* grelha técnica subtil + grão */
+.aura::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(14,94,111,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,94,111,.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+.aura::after {
+  content: ""; position: absolute; inset: 0; opacity: .07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* esferas de luz a flutuar */
+.aura i {
+  position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55;
+  animation: float 28s ease-in-out infinite alternate;
+}
+.aura i:nth-child(1) { width: 46vmax; height: 46vmax; left: -12vmax; top: 18vh; background: radial-gradient(circle, #6fd0dc, transparent 65%); }
+.aura i:nth-child(2) { width: 38vmax; height: 38vmax; right: -10vmax; top: -8vmax; background: radial-gradient(circle, #f07a8c, transparent 65%); opacity: .38; animation-duration: 34s; }
+.aura i:nth-child(3) { width: 42vmax; height: 42vmax; right: 8vmax; bottom: -18vmax; background: radial-gradient(circle, #e8c877, transparent 65%); opacity: .42; animation-duration: 40s; }
+@keyframes float {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(4vmax, -3vmax, 0) scale(1.08); }
+  100% { transform: translate3d(-3vmax, 4vmax, 0) scale(.95); }
+}
+
+/* ── Vidro principal ── */
+.glass {
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgba(255,255,255,.55), transparent 55%),
+    linear-gradient(150deg, rgba(255,255,255,.50), rgba(255,255,255,.22));
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255,255,255,.60);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.85),
+    inset 0 -1px 0 rgba(255,255,255,.18),
+    0 1px 2px rgba(14,40,60,.05),
+    0 14px 34px -16px rgba(14,60,80,.30),
+    0 40px 70px -40px rgba(14,94,111,.40);
+}
+.hover-lift:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 18px 40px -16px rgba(14,60,80,.34),
+    0 46px 80px -40px rgba(14,94,111,.45);
+}
+
+/* ── Elementos secundários em vidro mais leve ── */
+.site-header, .tabs-wrap {
+  background: rgba(226,238,243,.42);
+  border-bottom: 1px solid rgba(255,255,255,.5);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+}
+.stat-chip, .agenda-card, .cd-box, .chip, .status-pill, .icon-btn, .btn-ghost {
+  background: rgba(255,255,255,.38);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 0 0 1px rgba(255,255,255,.45), 0 8px 20px -14px rgba(14,60,80,.35);
+}
+.chip:hover, .icon-btn:hover, .btn-ghost:hover { background: rgba(255,255,255,.62); }
+.agenda-card:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px rgba(255,255,255,.55), 0 20px 36px -20px rgba(14,94,111,.5); }
+.agenda-card.is-hl { background: linear-gradient(160deg, rgba(252,233,237,.55), rgba(255,255,255,.32)); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px rgba(210,31,60,.22); }
+.segmented { background: rgba(255,255,255,.30); box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
+.segmented button[aria-pressed="true"] { background: rgba(255,255,255,.85); }
+.tab-indicator { background: rgba(255,255,255,.72); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255,255,255,.6), 0 10px 22px -12px rgba(14,60,80,.4); }
+.scorebox { background: rgba(255,255,255,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px rgba(255,255,255,.4); }
+.scorebox.is-time { background: rgba(228,244,246,.65); }
+.tag { background: rgba(255,255,255,.45); }
+.tag-tv { background: rgba(228,244,246,.7); }
+.tag-red { background: rgba(252,233,237,.75); }
+.pos { background: rgba(255,255,255,.55); }
+.match { border-top-color: rgba(14,40,60,.08); }
+.standings td { border-top-color: rgba(14,40,60,.07); }
+.standings tbody tr:hover { background: rgba(255,255,255,.35); }
+.standings tr.is-hl td { background: linear-gradient(90deg, rgba(252,233,237,.75), rgba(252,233,237,.15)); }
+.eyebrow { background: rgba(255,255,255,.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
+.skeleton { background: linear-gradient(90deg, rgba(255,255,255,.25) 0%, rgba(255,255,255,.6) 50%, rgba(255,255,255,.25) 100%); background-size: 200% 100%; }
+footer { background: rgba(226,238,243,.35); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+@media (prefers-reduced-motion: reduce) { .aura i { animation: none; } }
