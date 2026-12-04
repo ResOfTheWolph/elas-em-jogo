@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Elas em Jogo">
+  <defs>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14798C"/>
+      <stop offset=".55" stop-color="#0E5E6F"/>
+      <stop offset="1" stop-color="#0A3F4E"/>
+    </linearGradient>
+    <radialGradient id="h" cx=".25" cy=".15" r=".8">
+      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2D88E"/>
+      <stop offset="1" stop-color="#C9A44C"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#t)"/>
+  <rect width="64" height="64" rx="18" fill="url(#h)"/>
+  <!-- "e" minúsculo em traço contínuo, aberto como uma trajetória -->
+  <path d="M17.5 32.5H42.5A12.5 12.5 0 1 0 38.3 41.8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- linha de movimento + bola -->
+  <path d="M41.5 44.5Q45.5 47 49 45.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="50.5" cy="44" r="4.2" fill="url(#b)"/>
+  <circle cx="49.3" cy="42.8" r="1.2" fill="#fff" fill-opacity=".7"/>
+  <!-- traço encarnado subtil -->
+  <path d="M14 52H26" stroke="#E0435A" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

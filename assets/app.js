@@ -66,17 +66,28 @@ function sportIcon(sport) {
 }
 
 // Emblemas por iniciais (sem logótipos de clubes)
+// [regex, cor principal, cor do texto]
 const TEAM_COLORS = [
-  [/benfica/i, '#D21F3C'],
-  [/portugal/i, '#C21A35'],
-  [/sporting/i, '#1F7A5A'],
-  [/porto/i, '#1E4FA3'],
-  [/braga/i, '#B2343F'],
-  [/mar[íi]timo/i, '#2C7A4B'],
-  [/vit[óo]ria/i, '#3B4350'],
+  [/benfica/i, '#D21F3C', '#ffffff'],
+  [/portugal/i, '#C21A35', '#F2D88E'],
+  [/sporting/i, '#1F7A5A', '#ffffff'],
+  [/porto/i, '#1E4FA3', '#ffffff'],
+  [/braga/i, '#B2343F', '#ffffff'],
+  [/mar[íi]timo/i, '#2C7A4B', '#E8C877'],
+  [/vit[óo]ria/i, '#2B2F36', '#ffffff'],
+  [/leix[õo]es/i, '#C0392B', '#ffffff'],
+  [/espanha|spain/i, '#B8202E', '#F2C230'],
+  [/brasil/i, '#1E8E3E', '#F2D230'],
+  [/fran[çc]a/i, '#1D3D8F', '#ffffff'],
+  [/finl[âa]ndia/i, '#1F4E9C', '#ffffff'],
 ];
 const PALETTE = ['#0E5E6F', '#3AA6B5', '#5B6B80', '#B08D3C', '#7C6A9E', '#4C8C7A', '#8C5E58', '#46607D'];
 const PREFIXES = new Set(['SL', 'FC', 'SC', 'CP', 'CF', 'GD', 'AD', 'CS', 'SCU', 'GC', 'FS', 'AVC', 'GD', 'CA', 'SAD', 'DOS', 'DAS', 'DE', 'DA', 'DO', 'OS', 'AS']);
+
+function teamColors(name) {
+  for (const [re, c, t] of TEAM_COLORS) if (re.test(name)) return [c, t];
+  return [teamColor(name), '#ffffff'];
+}
 
 function teamColor(name) {
   for (const [re, c] of TEAM_COLORS) if (re.test(name)) return c;
@@ -95,7 +106,10 @@ function initials(name) {
   return words.slice(0, 3).map((w) => w[0]).join('').toUpperCase();
 }
 
-const badge = (name) => `<span class="badge" style="--c:${teamColor(name)}" aria-hidden="true">${esc(initials(name))}</span>`;
+const badge = (name) => {
+  const [c, t] = teamColors(name);
+  return `<span class="badge-wrap" aria-hidden="true"><span class="badge" style="--c:${c};--c2:${t}">${esc(initials(name))}</span></span>`;
+};
 
 // ─────────────────────────────── Acesso aos dados ───────────────────────────────
 const comps = () => state.data?.competitions ?? [];
@@ -584,7 +598,11 @@ function setTab(name, { focus = false, updateHash = true } = {}) {
     t.setAttribute('aria-selected', String(on));
     t.tabIndex = on ? 0 : -1;
     if (on && focus) t.focus();
-    if (on) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    if (on) {
+      // Centra o separador ativo só dentro da barra (sem mexer no scroll da página)
+      const bar = t.parentElement;
+      bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    }
   });
   TABS.forEach((t) => { $(`#panel-${t}`).hidden = t !== name; });
   if (updateHash && location.hash !== `#${name}`) history.replaceState(null, '', `#${name}`);
