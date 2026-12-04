@@ -604,3 +604,63 @@ html.sheet-open { overflow: hidden; }
 .club-badge .kit-svg { width: 68px; height: 68px; }
 .standings .kit-svg { width: 30px; height: 30px; }
 .agenda-card .kit-svg { width: 30px; height: 30px; }
+
+/* ═══════════════ Fundo fotográfico cinematográfico (difuso) ═══════════════ */
+.bg-photo {
+  position: fixed; inset: -60px; z-index: -2; pointer-events: none;
+  background: #1d2b36 url("https://images.unsplash.com/photo-1774419477272-693534dc0bdb?fm=jpg&q=55&w=1800&auto=format&fit=crop") center 40% / cover no-repeat;
+  filter: blur(18px) saturate(.85) brightness(1.08) contrast(.92);
+  transform: scale(1.08);
+  animation: kenburns 70s ease-in-out infinite alternate;
+}
+@media (max-width: 768px) {
+  .bg-photo { background-image: url("https://images.unsplash.com/photo-1774419477272-693534dc0bdb?fm=jpg&q=50&w=900&auto=format&fit=crop"); filter: blur(14px) saturate(.85) brightness(1.08) contrast(.92); }
+}
+@keyframes kenburns { from { transform: scale(1.08) translate3d(0,0,0); } to { transform: scale(1.16) translate3d(-1.5%, -1%, 0); } }
+
+/* A aurora passa a ser um véu translúcido sobre a fotografia */
+.aura {
+  background:
+    radial-gradient(1100px 720px at 8% -12%, rgba(79,195,209,.40), transparent 60%),
+    radial-gradient(900px 620px at 100% 0%, rgba(210,31,60,.18), transparent 62%),
+    radial-gradient(1000px 720px at 78% 105%, rgba(201,164,76,.22), transparent 60%),
+    linear-gradient(165deg, rgba(232,242,246,.80) 0%, rgba(222,232,240,.72) 45%, rgba(236,228,236,.78) 100%);
+}
+.aura i { opacity: .32; }
+.aura i:nth-child(2) { opacity: .22; }
+.aura i:nth-child(3) { opacity: .24; }
+/* vinheta suave para dar profundidade e manter o foco no centro */
+.aura::after {
+  background-image:
+    radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(20,40,55,.16) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 1; mix-blend-mode: normal;
+}
+html { background: #cfdde5; }
+@media (prefers-reduced-motion: reduce) { .bg-photo { animation: none; } }
+/* afinação v2.1: fotografia mais presente, véu mais leve, grão discreto */
+.bg-photo { filter: blur(16px) saturate(1.05) brightness(1.12) contrast(.95); }
+@media (max-width: 768px) { .bg-photo { filter: blur(12px) saturate(1.05) brightness(1.12) contrast(.95); } }
+.aura {
+  background:
+    radial-gradient(1000px 680px at 10% -10%, rgba(79,195,209,.28), transparent 60%),
+    radial-gradient(900px 620px at 100% 0%, rgba(210,31,60,.12), transparent 62%),
+    linear-gradient(170deg, rgba(236,244,247,.62) 0%, rgba(226,236,242,.50) 50%, rgba(238,232,238,.58) 100%);
+}
+.aura::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto; opacity: .05; mix-blend-mode: multiply;
+  -webkit-mask-image: none; mask-image: none;
+}
+.aura::after {
+  background-image: radial-gradient(ellipse 120% 90% at 50% 38%, transparent 50%, rgba(15,35,50,.22) 100%);
+  opacity: 1; mix-blend-mode: normal;
+}
+.aura i { opacity: .22; }
+.aura i:nth-child(2), .aura i:nth-child(3) { opacity: .16; }
+@media (max-width: 480px) {
+  .match .kit-svg { width: 28px; height: 28px; }
+  .match-team .tname { white-space: normal; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.2; overflow-wrap: anywhere; }
+  .match-grid { gap: 8px; }
+  .scorebox { min-width: 56px; }
+}
