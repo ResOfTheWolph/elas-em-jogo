@@ -68,21 +68,23 @@ function sportIcon(sport) {
 }
 
 // Emblemas por iniciais (sem logótipos de clubes)
-// [regex, cor principal, cor do texto]
-const TEAM_COLORS = [
-  [/benfica/i, '#D21F3C', '#ffffff'],
-  [/portugal/i, '#C21A35', '#F2D88E'],
-  [/sporting/i, '#1F7A5A', '#ffffff'],
-  [/porto/i, '#1E4FA3', '#ffffff'],
-  [/braga/i, '#B2343F', '#ffffff'],
-  [/mar[íi]timo/i, '#2C7A4B', '#E8C877'],
-  [/vit[óo]ria/i, '#2B2F36', '#ffffff'],
-  [/leix[õo]es/i, '#C0392B', '#ffffff'],
-  [/espanha|spain/i, '#B8202E', '#F2C230'],
-  [/brasil/i, '#1E8E3E', '#F2D230'],
-  [/fran[çc]a/i, '#1D3D8F', '#ffffff'],
-  [/finl[âa]ndia/i, '#1F4E9C', '#ffffff'],
+// Camisolas genéricas com as cores/padrões tradicionais (sem emblemas, marcas ou patrocinadores)
+// [regex, padrão, cor 1, cor 2, cor dos acabamentos, cor do texto]
+const KITS = [
+  [/benfica/i, 'solid', '#D21F3C', '#D21F3C', '#ffffff', '#ffffff'],
+  [/portugal/i, 'solid', '#C21A35', '#C21A35', '#1E7A3E', '#F2D88E'],
+  [/sporting/i, 'hoops', '#1F7A5A', '#ffffff', '#1F7A5A', '#0F3D2D'],
+  [/\bfc porto\b/i, 'vstripes', '#1E4FA3', '#ffffff', '#1E4FA3', '#0E2A5C'],
+  [/braga/i, 'sleeves', '#C8202F', '#ffffff', '#ffffff', '#ffffff'],
+  [/mar[íi]timo/i, 'halves', '#2C7A4B', '#C8202F', '#ffffff', '#ffffff'],
+  [/vit[óo]ria/i, 'solid', '#F4F4F2', '#F4F4F2', '#1C1F24', '#1C1F24'],
+  [/espanha|spain/i, 'solid', '#B8202E', '#B8202E', '#F2C230', '#F2C230'],
+  [/brasil/i, 'solid', '#F2D230', '#F2D230', '#1E8E3E', '#1E6B34'],
+  [/fran[çc]a/i, 'solid', '#1D3D8F', '#1D3D8F', '#ffffff', '#ffffff'],
+  [/finl[âa]ndia/i, 'solid', '#F4F6FA', '#F4F6FA', '#1F4E9C', '#1F4E9C'],
 ];
+// Compatibilidade: cor principal por equipa
+const TEAM_COLORS = KITS.map(([re, , c1, , , txt]) => [re, c1, txt]);
 const PALETTE = ['#0E5E6F', '#3AA6B5', '#5B6B80', '#B08D3C', '#7C6A9E', '#4C8C7A', '#8C5E58', '#46607D'];
 const PREFIXES = new Set(['SL', 'FC', 'SC', 'CP', 'CF', 'GD', 'AD', 'CS', 'SCU', 'GC', 'FS', 'AVC', 'GD', 'CA', 'SAD', 'DOS', 'DAS', 'DE', 'DA', 'DO', 'OS', 'AS']);
 
@@ -108,10 +110,34 @@ function initials(name) {
   return words.slice(0, 3).map((w) => w[0]).join('').toUpperCase();
 }
 
-const badge = (name) => {
-  const [c, t] = teamColors(name);
-  return `<span class="badge-wrap" aria-hidden="true"><span class="badge" style="--c:${c};--c2:${t}">${esc(initials(name))}</span></span>`;
-};
+let kitSeq = 0;
+function kitFor(name) {
+  for (const k of KITS) if (k[0].test(name)) return k.slice(1);
+  const c = teamColor(name);
+  return ['solid', c, c, '#ffffff', '#ffffff'];
+}
+const SHIRT = 'M16 5.5 9.5 8 2.5 14.5 7 22.5 11 20.5V42.5H37V20.5L41 22.5 45.5 14.5 38.5 8 32 5.5C30.5 8.6 27.6 10.3 24 10.3S17.5 8.6 16 5.5Z';
+function kitSvg(name) {
+  const [pat, c1, c2, trim, txt] = kitFor(name);
+  const id = `k${++kitSeq}`;
+  let fill = `<rect width="48" height="48" fill="${c1}"/>`;
+  if (pat === 'vstripes') fill += [13.5, 21.5, 29.5].map((x) => `<rect x="${x}" y="0" width="4.5" height="48" fill="${c2}"/>`).join('');
+  if (pat === 'hoops') fill += [14, 22, 30, 38].map((y) => `<rect x="0" y="${y}" width="48" height="4" fill="${c2}"/>`).join('');
+  if (pat === 'halves') fill += `<rect x="24" y="0" width="24" height="48" fill="${c2}"/>`;
+  if (pat === 'sleeves') fill += `<path d="M0 0H11V48H0ZM37 0H48V48H37Z" fill="${c2}"/>`;
+  const ini = esc(initials(name));
+  const fs = ini.length > 2 ? 8.2 : 9.5;
+  return `<svg class="kit-svg" viewBox="0 0 48 48" aria-hidden="true">
+    <defs><clipPath id="${id}"><path d="${SHIRT}"/></clipPath>
+    <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+    <g clip-path="url(#${id})">${fill}<rect width="48" height="48" fill="url(#${id}g)"/></g>
+    <path d="${SHIRT}" fill="none" stroke="rgba(14,30,45,.28)" stroke-width=".8" stroke-linejoin="round"/>
+    <path d="M16 5.5C17.5 8.6 20.4 10.3 24 10.3S30.5 8.6 32 5.5" fill="none" stroke="${trim}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M3.6 15.6 7.6 21.4M44.4 15.6 40.4 21.4" stroke="${trim}" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="24" y="31.5" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="800" font-size="${fs}" fill="${txt}" stroke="${pat === 'solid' ? 'none' : (txt === '#ffffff' ? c1 : '#ffffff')}" stroke-width="${pat === 'solid' ? 0 : 2.2}" paint-order="stroke" letter-spacing=".3">${ini}</text>
+  </svg>`;
+}
+const badge = (name) => `<span class="badge-wrap kit" aria-hidden="true">${kitSvg(name)}</span>`;
 
 // ─────────────────────────────── Registo de jogos (para as fichas) ───────────────────────────────
 const MATCHES = new Map();
