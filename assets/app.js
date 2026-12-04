@@ -100,6 +100,9 @@ const badge = (name) => `<span class="badge" style="--c:${teamColor(name)}" aria
 const comps = () => state.data?.competitions ?? [];
 const compById = (id) => comps().find((c) => c.id === id);
 const sectionStatus = (id) => state.data?.meta?.sections?.[id] ?? 'demo';
+/** Com dados reais disponíveis, agenda e destaque do Benfica ignoram competições em demonstração. */
+const hasReal = () => Object.values(state.data?.meta?.sections ?? {}).includes('real');
+const usable = (c) => !hasReal() || sectionStatus(c.id) === 'real';
 
 const upcoming = (list = []) =>
   list.filter((m) => ts(m.date) > Date.now() - 2 * 3600e3).sort((a, b) => ts(a.date) - ts(b.date));
@@ -108,7 +111,7 @@ const recent = (list = []) =>
 
 function teamMatches(re, sport, kind) {
   return comps()
-    .filter((c) => c.sport === sport && c.scope !== 'selecao')
+    .filter((c) => c.sport === sport && c.scope !== 'selecao' && usable(c))
     .flatMap((c) => (c[kind] ?? []).filter((m) => re.test(m.home) || re.test(m.away)).map((m) => ({ ...m, _comp: c })));
 }
 
@@ -401,6 +404,7 @@ function downloadICS() {
 function renderAgenda() {
   const horizon = Date.now() + 7 * 86400e3;
   const items = comps()
+    .filter(usable)
     .flatMap((c) => upcoming(c.fixtures).map((m) => ({ ...m, _comp: c })))
     .filter((m) => ts(m.date) <= horizon)
     .sort((a, b) => ts(a.date) - ts(b.date));
