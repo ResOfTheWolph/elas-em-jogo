@@ -3,7 +3,7 @@
 | Projeto | Elas em Jogo — versão gratuita |
 | Classificação | Uso interno · Código-fonte |
 | Data | 2026-12-04 |
-| Versão | 2.0.0 |
+| Versão | 2.1.0 |
 | Estado | Pronto para GitHub Pages |
 
 # Elas em Jogo
@@ -46,6 +46,15 @@ Seleção: acrescentar `"competition": "Qualificação Europeu"`, `"Europeu"`, `
 - Futsal/futebol: `pos, team, played, won, drawn, lost, gf, ga, points, form`
 - Voleibol: `pos, team, played, won, lost, setsFor, setsAgainst, points, form`
 - `form`: últimos jogos, ex. `"VVEDV"` (V vitória, E empate, D derrota).
+
+**Bilhetes de um jogo** (opcional, em `fixtures`):
+```json
+"tickets": { "url": "https://…página oficial…", "info": "À venda a partir de…" }
+```
+
+**Clubes** (`clubs`, chave = nome da equipa tal como aparece nos jogos): `full`, `city`, `site`, `tickets`, `ticketInfo`, `venues` (por modalidade), `coaches` (por modalidade), `squads` (por modalidade: lista de grupos `{ "group": "Defesas", "players": [{ "n": 5, "name": "…" }] }`), `squadSources`.
+
+**Canais** (`channels`): `owner`, `type`, `how` (como ver). O campo `broadcaster` de um jogo deve usar o mesmo nome (ex. `"Canal 11"`).
 
 **Horas:** em dezembro, Lisboa = UTC, por isso `18:00Z` = 18h00. No horário de verão (fim de março a fim de outubro), subtrai 1 hora (ex.: jogo às 18h00 → `17:00Z`).
 

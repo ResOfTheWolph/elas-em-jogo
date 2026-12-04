@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-04T20:36:38Z",
+    "updatedAt": "2026-12-04T21:02:57Z",
     "updatedBy": "Elas em Jogo",
     "note": "Todas as competições com dados reais.",
     "sections": {
@@ -570,7 +570,11 @@
           "home": "SL Benfica",
           "away": "Castêlo da Maia GC",
           "venue": "Pavilhão n.º 2 da Luz",
-          "broadcaster": null
+          "broadcaster": null,
+          "tickets": {
+            "url": "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/12/03/voleibol-feminino-bilhetes-jogo-benfica-castelo-da-maia-campeonato-nacional-10-jornada-1-fase",
+            "info": "À venda desde sexta-feira, 4 de dezembro, às 10h00, para sócios, adeptos registados e público em geral."
+          }
         }
       ],
       "standings": [
@@ -910,5 +914,367 @@
         }
       ]
     }
-  ]
+  ],
+  "clubs": {
+    "SL Benfica": {
+      "full": "Sport Lisboa e Benfica",
+      "city": "Lisboa",
+      "site": "https://www.slbenfica.pt",
+      "tickets": "https://www.slbenfica.pt/loja/bilhetes/futebol-modalidades",
+      "venues": {
+        "futebol": "Benfica Campus (Seixal)",
+        "futsal": "Pavilhão Fidelidade (Lisboa)",
+        "voleibol": "Pavilhão n.º 2 da Luz (Lisboa)"
+      },
+      "coaches": {
+        "futsal": "Maria Martins",
+        "voleibol": "Henrique Furtado"
+      },
+      "squads": {
+        "futebol": [
+          {
+            "group": "Guarda-redes",
+            "players": [
+              {
+                "n": 1,
+                "name": "Lena Pauels"
+              },
+              {
+                "n": 12,
+                "name": "Thaís Lima"
+              },
+              {
+                "n": 46,
+                "name": "Michaely Bihina"
+              }
+            ]
+          },
+          {
+            "group": "Defesas",
+            "players": [
+              {
+                "n": 3,
+                "name": "Inês Meninas"
+              },
+              {
+                "n": 4,
+                "name": "Blessing Demehin"
+              },
+              {
+                "n": 5,
+                "name": "Marit Lund"
+              },
+              {
+                "n": 11,
+                "name": "Ana Borges"
+              },
+              {
+                "n": 19,
+                "name": "Catarina Amado"
+              },
+              {
+                "n": 22,
+                "name": "Diana Gomes"
+              },
+              {
+                "n": 31,
+                "name": "Tinkara Testen"
+              }
+            ]
+          },
+          {
+            "group": "Médias",
+            "players": [
+              {
+                "n": 8,
+                "name": "Andreia Norton"
+              },
+              {
+                "n": 10,
+                "name": "Caroline Møller"
+              },
+              {
+                "n": 14,
+                "name": "Anna Csiki"
+              },
+              {
+                "n": 16,
+                "name": "Ana Clara Oliveira"
+              },
+              {
+                "n": 21,
+                "name": "Pauleta"
+              },
+              {
+                "n": 23,
+                "name": "Carolina Tristão"
+              },
+              {
+                "n": 44,
+                "name": "Madalena Loução"
+              }
+            ]
+          },
+          {
+            "group": "Avançadas",
+            "players": [
+              {
+                "n": 7,
+                "name": "Frøya Dorsin"
+              },
+              {
+                "n": 9,
+                "name": "Nycole Raysla"
+              },
+              {
+                "n": 13,
+                "name": "Lúcia Alves"
+              },
+              {
+                "n": 17,
+                "name": "Diana Silva"
+              },
+              {
+                "n": 18,
+                "name": "Flourish Sabastine"
+              },
+              {
+                "n": 20,
+                "name": "Lara Martins"
+              },
+              {
+                "n": 24,
+                "name": "Janet Akekoromowei"
+              },
+              {
+                "n": 25,
+                "name": "Chandra Davidson"
+              },
+              {
+                "n": 26,
+                "name": "Ziqin Shao"
+              },
+              {
+                "n": 27,
+                "name": "Diana Costa"
+              },
+              {
+                "n": 77,
+                "name": "Neide Guedes"
+              }
+            ]
+          }
+        ],
+        "futsal": [
+          {
+            "group": "Guarda-redes",
+            "players": [
+              {
+                "n": 1,
+                "name": "Ana Catarina Pereira"
+              },
+              {
+                "name": "Alexandra Melo"
+              },
+              {
+                "n": 25,
+                "name": "Simone Pedroso"
+              }
+            ]
+          },
+          {
+            "group": "Fixo / Ala",
+            "players": [
+              {
+                "n": 13,
+                "name": "Inês Matos"
+              }
+            ]
+          },
+          {
+            "group": "Alas",
+            "players": [
+              {
+                "n": 2,
+                "name": "Andreza Queiroz"
+              },
+              {
+                "n": 9,
+                "name": "Fifó"
+              },
+              {
+                "n": 10,
+                "name": "Sara Ferreira"
+              },
+              {
+                "n": 18,
+                "name": "Ana Oliveira"
+              },
+              {
+                "n": 19,
+                "name": "Sofia Calheiros"
+              }
+            ]
+          },
+          {
+            "group": "Ala / Pivô",
+            "players": [
+              {
+                "n": 7,
+                "name": "Maria Pereira"
+              },
+              {
+                "name": "Gaby Vanelli"
+              }
+            ]
+          },
+          {
+            "group": "Pivôs",
+            "players": [
+              {
+                "n": 8,
+                "name": "Janice Silva"
+              },
+              {
+                "n": 11,
+                "name": "Madalena Frederique"
+              },
+              {
+                "n": 17,
+                "name": "Angélica Alves"
+              }
+            ]
+          }
+        ],
+        "voleibol": [
+          {
+            "group": "Distribuidoras",
+            "players": [
+              {
+                "n": 5,
+                "name": "Mariana Garcez"
+              },
+              {
+                "n": 6,
+                "name": "Jutta Van de Vyver"
+              }
+            ]
+          },
+          {
+            "group": "Opostas",
+            "players": [
+              {
+                "n": 19,
+                "name": "Beatriz Santos"
+              }
+            ]
+          },
+          {
+            "group": "Zona 4",
+            "players": [
+              {
+                "n": 2,
+                "name": "Martina Bednarek"
+              },
+              {
+                "n": 3,
+                "name": "Mayara Barcelos"
+              },
+              {
+                "n": 12,
+                "name": "Gabiru"
+              },
+              {
+                "n": 14,
+                "name": "Claudia Tarín"
+              },
+              {
+                "n": 22,
+                "name": "Camila Giraudo"
+              }
+            ]
+          },
+          {
+            "group": "Centrais",
+            "players": [
+              {
+                "n": 1,
+                "name": "Mara Leão"
+              },
+              {
+                "n": 15,
+                "name": "Joana Garcez"
+              },
+              {
+                "n": 17,
+                "name": "Marlene Pereira"
+              },
+              {
+                "n": 27,
+                "name": "Aleksandra Saykova"
+              }
+            ]
+          },
+          {
+            "group": "Líberos",
+            "players": [
+              {
+                "n": 8,
+                "name": "Marta Aleixo"
+              },
+              {
+                "n": 11,
+                "name": "Tatiana Rizzo"
+              }
+            ]
+          }
+        ]
+      },
+      "squadSources": {
+        "futebol": "https://www.slbenfica.pt/pt-pt/futebol/feminino/plantel",
+        "futsal": "https://www.zerozero.pt/equipa/benfica/20394",
+        "voleibol": "https://www.slbenfica.pt/en-us/modalidades/voleibol/feminino/plantel"
+      },
+      "ticketInfo": "Venda no site oficial do Benfica, na Benfica Official Store do Estádio da Luz, nas Benfica Official Stores e nas Casas do Benfica com sistema de bilhética. Nas modalidades de pavilhão, os sócios com bilhete recebem o valor de volta na Carteira Virtual ao validar a entrada (época 2026/27)."
+    },
+    "Sporting CP": {
+      "full": "Sporting Clube de Portugal",
+      "city": "Lisboa",
+      "site": "https://www.sporting.pt"
+    },
+    "FC Porto": {
+      "full": "Futebol Clube do Porto",
+      "city": "Porto",
+      "site": "https://www.fcporto.pt"
+    },
+    "SC Braga": {
+      "full": "Sporting Clube de Braga",
+      "city": "Braga",
+      "site": "https://www.scbraga.pt"
+    },
+    "Portugal": {
+      "full": "Seleção Nacional de Futsal Feminino",
+      "site": "https://www.fpf.pt/pt/selecoes/futsal-feminino/selecao-a",
+      "coaches": {
+        "futsal": "Luís Conceição"
+      }
+    }
+  },
+  "channels": {
+    "Canal 11": {
+      "owner": "Federação Portuguesa de Futebol",
+      "type": "Incluído no pacote de TV",
+      "how": "Em Portugal, vê-se nos operadores MEO, NOS, Vodafone e Nowo, sem custo adicional. A app Canal 11 é gratuita e tem jogos em direto que não passam no canal. Fora de Portugal: Canal 11 Internacional (subscrição)."
+    },
+    "BTV": {
+      "owner": "SL Benfica",
+      "type": "Canal do clube",
+      "how": "Transmite futebol feminino e modalidades do Benfica. Disponível através dos operadores de TV; confirma as condições no teu operador."
+    },
+    "Sport TV": {
+      "owner": "Sport TV",
+      "type": "Subscrição",
+      "how": "Canal por subscrição nos operadores MEO, NOS e Vodafone; também na app SPORT TV."
+    }
+  }
 }

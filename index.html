@@ -143,6 +143,12 @@
           <button class="tab" role="tab" id="tab-selecao" aria-controls="panel-selecao" aria-selected="false" tabindex="-1" data-tab="selecao">
             <span class="tab-dot bg-ouro"></span>Seleção
           </button>
+          <button class="tab" role="tab" id="tab-tv" aria-controls="panel-tv" aria-selected="false" tabindex="-1" data-tab="tv">
+            <span class="tab-dot bg-petroleo"></span>Transmissões
+          </button>
+          <button class="tab" role="tab" id="tab-bilhetes" aria-controls="panel-bilhetes" aria-selected="false" tabindex="-1" data-tab="bilhetes">
+            <span class="tab-dot bg-encarnado"></span>Bilhetes
+          </button>
         </div>
       </div>
     </div>
@@ -155,6 +161,8 @@
       <section id="panel-nacionais" class="panel" role="tabpanel" aria-labelledby="tab-nacionais" tabindex="0" hidden></section>
       <section id="panel-europa" class="panel" role="tabpanel" aria-labelledby="tab-europa" tabindex="0" hidden></section>
       <section id="panel-selecao" class="panel" role="tabpanel" aria-labelledby="tab-selecao" tabindex="0" hidden></section>
+      <section id="panel-tv" class="panel" role="tabpanel" aria-labelledby="tab-tv" tabindex="0" hidden></section>
+      <section id="panel-bilhetes" class="panel" role="tabpanel" aria-labelledby="tab-bilhetes" tabindex="0" hidden></section>
     </div>
   </main>
 
@@ -180,6 +188,18 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Ficha de clube / jogo -->
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-backdrop" data-action="sheet-close"></div>
+    <div class="sheet-panel glass" role="dialog" aria-modal="true" aria-label="Detalhes">
+      <span class="sheet-grip" aria-hidden="true"></span>
+      <button id="sheet-close" type="button" class="icon-btn sheet-close" data-action="sheet-close" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+  </div>
 
   <script type="module">import('./assets/app.js?v=' + Date.now());</script>
 </body>

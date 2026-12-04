@@ -12,7 +12,7 @@ const AUTO_REFRESH_MS = 15 * 60 * 1000;
 const TZ = 'Europe/Lisbon';
 const HL = /benfica|portugal/i; // equipas em destaque (encarnado)
 const BENFICA = /benfica/i;
-const TABS = ['benfica', 'nacionais', 'europa', 'selecao'];
+const TABS = ['benfica', 'nacionais', 'europa', 'selecao', 'tv', 'bilhetes'];
 const BENFICA_SPORTS = ['futebol', 'futsal', 'voleibol'];
 
 const state = {
@@ -24,8 +24,10 @@ const state = {
     nacionais: 'liga-placard-futsal-fem',
     europa: 'futsal',
     selecao: 'todas',
+    tv: 'todas',
   },
   nextSport: 'auto',
+  squadSport: null,
   nextMatch: null,
   countdownTimer: null,
 };
@@ -111,6 +113,23 @@ const badge = (name) => {
   return `<span class="badge-wrap" aria-hidden="true"><span class="badge" style="--c:${c};--c2:${t}">${esc(initials(name))}</span></span>`;
 };
 
+// ─────────────────────────────── Registo de jogos (para as fichas) ───────────────────────────────
+const MATCHES = new Map();
+let midSeq = 0;
+function reg(m, comp) {
+  const id = `m${++midSeq}`;
+  MATCHES.set(id, { ...m, _comp: comp ?? m._comp });
+  return id;
+}
+const clubInfo = (name) => state.data?.clubs?.[name] ?? {};
+const channelInfo = (name) => {
+  const ch = state.data?.channels ?? {};
+  const key = Object.keys(ch).find((k) => String(name ?? '').toLowerCase().includes(k.toLowerCase()));
+  return key ? { name: key, ...ch[key] } : null;
+};
+const teamBtn = (name, inner, cls = '') =>
+  `<button type="button" class="team-link ${cls}" data-action="club" data-team="${esc(name)}" aria-label="Ver ficha de ${esc(name)}">${inner}</button>`;
+
 // ─────────────────────────────── Acesso aos dados ───────────────────────────────
 const comps = () => state.data?.competitions ?? [];
 const compById = (id) => comps().find((c) => c.id === id);
@@ -168,7 +187,7 @@ function statusTag(id) {
     : '<span class="tag tag-demo" title="Dados fictícios de demonstração">Demonstração</span>';
 }
 
-function matchRow(m, { type = 'fixture', showComp = false } = {}) {
+function matchRow(m, { type = 'fixture', showComp = false, comp: compOpt = null } = {}) {
   const isResult = type === 'result';
   const homeHL = HL.test(m.home);
   const awayHL = HL.test(m.away);
@@ -179,7 +198,8 @@ function matchRow(m, { type = 'fixture', showComp = false } = {}) {
     else if (m.homeScore < m.awayScore) { awayCls += ' is-winner'; homeCls += ' is-loser'; }
   }
   const outcome = isResult ? outcomeFor(m, HL) : null;
-  const comp = m._comp;
+  const comp = m._comp ?? compOpt;
+  const mid = reg(m, comp);
 
   const meta = [
     `<time datetime="${esc(m.date)}">${esc(cap(isResult ? fmtDate.format(new Date(m.date)) : fmtDateTime.format(new Date(m.date))))}</time>`,
@@ -187,6 +207,7 @@ function matchRow(m, { type = 'fixture', showComp = false } = {}) {
     m.competition && !showComp ? `<span class="tag tag-gold">${esc(m.competition)}</span>` : '',
     m.round ? `<span class="tag">${esc(m.round)}</span>` : '',
     !isResult && m.broadcaster ? `<span class="tag tag-tv">📺 ${esc(m.broadcaster)}</span>` : '',
+    !isResult && m.tickets ? '<span class="tag tag-gold">🎟 Bilhetes</span>' : '',
     outcome ? `<span class="outcome ${outcome}" title="${{ V: 'Vitória', E: 'Empate', D: 'Derrota' }[outcome]}">${outcome}</span>` : '',
   ].join('');
 
@@ -195,12 +216,12 @@ function matchRow(m, { type = 'fixture', showComp = false } = {}) {
     : `<div class="scorebox is-time">${esc(fmtTime.format(new Date(m.date)))}</div>`;
 
   return `
-    <article class="match">
-      <div class="match-meta">${meta}</div>
+    <article class="match is-click" data-action="match" data-mid="${mid}" tabindex="0" role="button" aria-label="Detalhes do jogo ${esc(m.home)} contra ${esc(m.away)}">
+      <div class="match-meta">${meta}<span class="match-more" aria-hidden="true">Detalhes ›</span></div>
       <div class="match-grid">
-        <div class="match-team ${homeCls}">${badge(m.home)}<span class="tname">${esc(m.home)}</span></div>
+        ${teamBtn(m.home, `${badge(m.home)}<span class="tname">${esc(m.home)}</span>`, `match-team ${homeCls}`)}
         ${center}
-        <div class="match-team away ${awayCls}">${badge(m.away)}<span class="tname">${esc(m.away)}</span></div>
+        ${teamBtn(m.away, `${badge(m.away)}<span class="tname">${esc(m.away)}</span>`, `match-team away ${awayCls}`)}
       </div>
       ${isResult && m.sets ? `<p class="match-sets">${esc(m.sets)}</p>` : ''}
       ${m.venue ? `<p class="match-venue">${esc(m.venue)}</p>` : ''}
@@ -226,7 +247,7 @@ function standingsTable(c) {
       const form = r.form
         ? `<span class="form" aria-label="Forma: ${esc(r.form)}">${[...r.form].slice(-5).map((x) => `<i class="${esc(x)}"></i>`).join('')}</span>`
         : '—';
-      const team = `<div class="team-cell">${badge(r.team)}<span>${esc(r.team)}</span>${r.pos === 1 ? ' <span aria-label="Líder">🏆</span>' : ''}</div>`;
+      const team = teamBtn(r.team, `${badge(r.team)}<span>${esc(r.team)}</span>${r.pos === 1 ? ' <span aria-label="Líder">🏆</span>' : ''}`, 'team-cell');
       const cells = volley
         ? `<td>${r.played ?? '—'}</td><td>${r.won ?? '—'}</td><td>${r.lost ?? '—'}</td><td class="hidden sm:table-cell">${r.setsFor ?? '—'}:${r.setsAgainst ?? '—'}</td>`
         : (() => {
@@ -276,11 +297,11 @@ function competitionView(c, { matchFilter = () => true, showStandings = true } =
       <div class="${showStandings ? 'lg:col-span-5 flex flex-col gap-6' : 'lg:col-span-12 grid md:grid-cols-2 gap-6'}">
         <div class="glass card hover-lift">
           <h3 class="card-title mb-2">Próximos jogos</h3>
-          ${matchList(fixtures.slice(0, 6), { type: 'fixture' }, 'Sem jogos agendados.')}
+          ${matchList(fixtures.slice(0, 6), { type: 'fixture', comp: c }, 'Sem jogos agendados.')}
         </div>
         <div class="glass card hover-lift">
           <h3 class="card-title mb-2">Últimos resultados</h3>
-          ${matchList(results.slice(0, 6), { type: 'result' }, 'Sem resultados registados.')}
+          ${matchList(results.slice(0, 6), { type: 'result', comp: c }, 'Sem resultados registados.')}
         </div>
       </div>
     </div>
@@ -343,12 +364,12 @@ function renderNextMatch() {
       ${sectionStatus(c.id) === 'real' ? '' : '<span class="tag tag-demo">Demonstração</span>'}
     </div>
     <div class="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-      <div class="team-big">${badge(m.home)}<span class="name ${HL.test(m.home) ? 'text-encarnado' : ''}">${esc(m.home)}</span></div>
+      ${teamBtn(m.home, `${badge(m.home)}<span class="name ${HL.test(m.home) ? 'text-encarnado' : ''}">${esc(m.home)}</span>`, 'team-big')}
       <div class="text-center">
         <span class="block text-xs font-bold uppercase tracking-widest text-ink-3">vs</span>
         <span class="block mt-1 text-2xl font-extrabold tabular-nums">${esc(fmtTime.format(new Date(m.date)))}</span>
       </div>
-      <div class="team-big">${badge(m.away)}<span class="name ${HL.test(m.away) ? 'text-encarnado' : ''}">${esc(m.away)}</span></div>
+      ${teamBtn(m.away, `${badge(m.away)}<span class="name ${HL.test(m.away) ? 'text-encarnado' : ''}">${esc(m.away)}</span>`, 'team-big')}
     </div>
     <div class="mt-6 countdown" id="countdown" aria-live="off" role="timer" aria-label="Contagem decrescente para o jogo">
       ${['Dias', 'Horas', 'Min', 'Seg'].map((l, i) => `<div class="cd-box"><span class="cd-num" data-cd="${i}">--</span><span class="cd-label">${l}</span></div>`).join('')}
@@ -358,10 +379,13 @@ function renderNextMatch() {
         <p class="font-semibold text-ink">${esc(cap(fmtLongDate.format(new Date(m.date))))}</p>
         <p>${esc(m.venue ?? 'Local a confirmar')}${m.broadcaster ? ` · <span class="text-petroleo font-semibold">📺 ${esc(m.broadcaster)}</span>` : ''}</p>
       </div>
+      <div class="flex flex-wrap gap-2">
+      <button type="button" class="btn btn-ghost" data-action="match" data-mid="${reg(m, c)}">Detalhes do jogo</button>
       <button type="button" class="btn btn-primary" data-action="ics">
         <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18M12 14v4M10 16h4"/></svg>
         Adicionar ao calendário
       </button>
+      </div>
     </div>`;
   startCountdown();
 }
@@ -389,8 +413,7 @@ function startCountdown() {
   state.countdownTimer = setInterval(tick, 1000);
 }
 
-function downloadICS() {
-  const m = state.nextMatch;
+function downloadICS(m = state.nextMatch) {
   if (!m) return;
   const start = new Date(m.date);
   const end = new Date(start.getTime() + 2 * 3600e3);
@@ -407,7 +430,7 @@ function downloadICS() {
     'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n');
   const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: 'proximo-jogo-benfica.ics' });
+  const a = Object.assign(document.createElement('a'), { href: url, download: `jogo-${initials(m.home)}-${initials(m.away)}.ics`.toLowerCase() });
   document.body.append(a);
   a.click();
   a.remove();
@@ -434,7 +457,7 @@ function renderAgenda() {
     .map((m) => {
       const hl = HL.test(m.home) || HL.test(m.away);
       return `
-      <article class="agenda-card agenda-item ${hl ? 'is-hl' : ''}">
+      <article class="agenda-card agenda-item is-click ${hl ? 'is-hl' : ''}" data-action="match" data-mid="${reg(m, m._comp)}" tabindex="0" role="button">
         <div class="flex items-center justify-between gap-2 text-xs font-semibold text-ink-3">
           <span class="inline-flex items-center gap-1.5">${sportIcon(m._comp.sport)}${esc(m._comp.short)}</span>
           <time datetime="${esc(m.date)}">${esc(cap(fmtDate.format(new Date(m.date))))} · ${esc(fmtTime.format(new Date(m.date)))}</time>
@@ -554,7 +577,7 @@ function renderSelecao() {
     ${competitionView(c, { matchFilter: filter.test, showStandings: f === 'todas' || f === 'qualificacao' })}`;
 }
 
-const PANEL_RENDERERS = { benfica: renderBenfica, nacionais: renderNacionais, europa: renderEuropa, selecao: renderSelecao };
+const PANEL_RENDERERS = { benfica: renderBenfica, nacionais: renderNacionais, europa: renderEuropa, selecao: renderSelecao, tv: renderTV, bilhetes: renderTickets };
 
 // ─────────────────────────────── Estado global / cabeçalho ───────────────────────────────
 function renderStatus() {
@@ -574,6 +597,7 @@ function renderStatus() {
 
 function renderAll() {
   if (!state.data) return;
+  MATCHES.clear();
   renderStatus();
   renderNextMatch();
   renderAgenda();
@@ -641,8 +665,24 @@ function initActions() {
       state.nextSport = value;
       renderNextMatch();
     } else if (action === 'ics') {
-      downloadICS();
+      downloadICS(el.dataset.mid ? MATCHES.get(el.dataset.mid) : state.nextMatch);
+    } else if (action === 'match') {
+      openMatch(el.dataset.mid);
+    } else if (action === 'club') {
+      e.stopPropagation();
+      openClub(el.dataset.team);
+    } else if (action === 'sheet-close') {
+      closeSheet();
+    } else if (action === 'squad') {
+      state.squadSport = value;
+      openClub(el.dataset.team, { keepScroll: true });
     }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSheet();
+    const el = e.target.closest?.('[role="button"][data-action]');
+    if (el && (e.key === 'Enter' || e.key === ' ') && el === e.target) { e.preventDefault(); el.click(); }
   });
 
   $('#refresh-btn').addEventListener('click', async (e) => {
@@ -681,6 +721,250 @@ function initReveal() {
     { threshold: 0.12 },
   );
   els.forEach((el) => io.observe(el));
+}
+
+// ─────────────────────────────── Ficha (painel deslizante) ───────────────────────────────
+let lastFocus = null;
+function openSheet(html, { keepScroll = false } = {}) {
+  const sheet = $('#sheet');
+  const body = $('#sheet-body');
+  const scroll = body.scrollTop;
+  body.innerHTML = html;
+  if (sheet.hidden) {
+    lastFocus = document.activeElement;
+    sheet.hidden = false;
+    document.documentElement.classList.add('sheet-open');
+    requestAnimationFrame(() => sheet.classList.add('is-open'));
+    $('#sheet-close').focus({ preventScroll: true });
+  }
+  body.scrollTop = keepScroll ? scroll : 0;
+}
+function closeSheet() {
+  const sheet = $('#sheet');
+  if (sheet.hidden) return;
+  sheet.classList.remove('is-open');
+  document.documentElement.classList.remove('sheet-open');
+  setTimeout(() => { sheet.hidden = true; }, 260);
+  lastFocus?.focus?.();
+}
+
+const fmtLongDateTime = new Intl.DateTimeFormat('pt-PT', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+function ticketLinkFor(m) {
+  if (m.tickets?.url) return { url: m.tickets.url, info: m.tickets.info, label: 'Bilhetes deste jogo' };
+  const home = clubInfo(m.home);
+  if (home.tickets) return { url: home.tickets, info: home.ticketInfo, label: `Bilhetes ${m.home}` };
+  if (home.site) return { url: home.site, info: 'Consulta a informação de bilhetes no site oficial do clube da casa.', label: `Site oficial ${m.home}` };
+  return null;
+}
+
+function channelBlock(name) {
+  if (!name) {
+    return `<div class="info-box"><p class="info-title">📺 Transmissão</p><p class="text-sm text-ink-2">Ainda sem transmissão televisiva confirmada nas fontes consultadas.</p></div>`;
+  }
+  const ch = channelInfo(name);
+  return `<div class="info-box info-tv"><p class="info-title">📺 ${esc(name)}</p>
+    ${ch ? `<p class="text-xs font-semibold text-petroleo">${esc(ch.type)} · ${esc(ch.owner)}</p><p class="mt-1 text-sm text-ink-2">${esc(ch.how)}</p>` : '<p class="text-sm text-ink-2">Canal indicado pela fonte do jogo.</p>'}
+  </div>`;
+}
+
+function openMatch(mid) {
+  const m = MATCHES.get(mid);
+  if (!m) return;
+  const c = m._comp ?? {};
+  const isResult = m.homeScore != null && ts(m.date) <= Date.now();
+  const tk = !isResult ? ticketLinkFor(m) : null;
+  const icsMid = reg(m, c);
+  openSheet(`
+    <div class="flex flex-wrap gap-2 pr-10">
+      ${c.sport ? `<span class="tag">${sportIcon(c.sport)}${SPORT_LABEL[c.sport]}</span>` : ''}
+      ${c.name ? `<span class="tag">${esc(c.name)}</span>` : ''}
+      ${m.competition ? `<span class="tag tag-gold">${esc(m.competition)}</span>` : ''}
+    </div>
+    <p class="mt-3 text-sm font-semibold text-ink-3">${esc(m.round ?? '')}</p>
+    <div class="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+      ${teamBtn(m.home, `${badge(m.home)}<span class="name">${esc(m.home)}</span>`, 'team-big')}
+      <div class="text-center">
+        ${isResult
+          ? `<span class="block text-4xl font-extrabold tabular-nums">${m.homeScore}<span class="text-ink-3 mx-1">–</span>${m.awayScore}</span><span class="text-xs font-bold uppercase tracking-widest text-ink-3">Final</span>`
+          : `<span class="block text-xs font-bold uppercase tracking-widest text-ink-3">vs</span><span class="block mt-1 text-3xl font-extrabold tabular-nums">${esc(fmtTime.format(new Date(m.date)))}</span>`}
+      </div>
+      ${teamBtn(m.away, `${badge(m.away)}<span class="name">${esc(m.away)}</span>`, 'team-big')}
+    </div>
+    ${isResult && m.sets ? `<p class="mt-3 text-center text-sm text-ink-3 tabular-nums">Parciais: ${esc(m.sets)}</p>` : ''}
+    <dl class="mt-6 detail-list">
+      <div><dt>Data</dt><dd>${esc(cap(fmtLongDateTime.format(new Date(m.date))))}</dd></div>
+      <div><dt>Local</dt><dd>${esc(m.venue ?? 'A confirmar')}</dd></div>
+      ${c.organizer ? `<div><dt>Organização</dt><dd>${esc(c.organizer)}</dd></div>` : ''}
+      ${c.season ? `<div><dt>Época</dt><dd>${esc(c.season)}</dd></div>` : ''}
+    </dl>
+    ${!isResult ? channelBlock(m.broadcaster) : ''}
+    ${tk ? `<div class="info-box info-tk"><p class="info-title">🎟 Bilhetes</p>${tk.info ? `<p class="text-sm text-ink-2">${esc(tk.info)}</p>` : ''}
+      <a class="btn btn-primary mt-3" href="${esc(tk.url)}" target="_blank" rel="noopener">${esc(tk.label)} ↗</a></div>` : ''}
+    <div class="mt-5 flex flex-wrap gap-2">
+      ${!isResult ? `<button type="button" class="btn btn-ghost" data-action="ics" data-mid="${icsMid}">📅 Adicionar ao calendário</button>` : ''}
+      ${c.sourceUrl ? `<a class="btn btn-ghost" href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">Fonte oficial ↗</a>` : ''}
+    </div>
+    <p class="mt-4 text-xs text-ink-3">Toca no nome de uma equipa para ver a ficha do clube.</p>`);
+}
+
+function clubMatches(name) {
+  const all = comps().flatMap((c) => [
+    ...(c.fixtures ?? []).map((m) => ({ ...m, _comp: c, _kind: 'f' })),
+    ...(c.results ?? []).map((m) => ({ ...m, _comp: c, _kind: 'r' })),
+  ]).filter((m) => m.home === name || m.away === name);
+  return {
+    next: upcoming(all.filter((m) => m._kind === 'f')).slice(0, 5),
+    last: recent(all.filter((m) => m._kind === 'r')).slice(0, 5),
+  };
+}
+
+function openClub(name, { keepScroll = false } = {}) {
+  const info = clubInfo(name);
+  const inComps = comps().filter((c) =>
+    (c.standings ?? []).some((r) => r.team === name) ||
+    [...(c.results ?? []), ...(c.fixtures ?? [])].some((m) => m.home === name || m.away === name));
+  const { next, last } = clubMatches(name);
+  const squads = info.squads ?? {};
+  const sports = Object.keys(squads);
+  if (!sports.includes(state.squadSport)) state.squadSport = sports[0];
+  const sq = squads[state.squadSport];
+  const coach = info.coaches?.[state.squadSport];
+
+  const compRows = inComps.map((c) => {
+    const row = (c.standings ?? []).find((r) => r.team === name);
+    return `<li class="comp-row">
+      <span class="inline-flex items-center gap-2 font-semibold">${sportIcon(c.sport)}${esc(c.name)}</span>
+      ${row ? `<span class="pos ${row.pos <= 3 ? `p${row.pos}` : ''}" style="width:auto;padding:0 9px">${row.pos}.º · ${row.points} pts</span>` : `<span class="text-xs text-ink-3">${c.knockout ? 'a eliminar' : 'sem classificação'}</span>`}
+    </li>`;
+  }).join('');
+
+  const squadHtml = sq ? `
+    ${sports.length > 1 ? `<div class="segmented mt-3" role="group" aria-label="Modalidade do plantel">
+      ${sports.map((sp) => `<button type="button" data-action="squad" data-value="${sp}" data-team="${esc(name)}" aria-pressed="${sp === state.squadSport}">${SPORT_LABEL[sp]}</button>`).join('')}
+    </div>` : ''}
+    ${coach ? `<p class="mt-3 text-sm text-ink-2">Treinador(a): <b class="text-ink">${esc(coach)}</b></p>` : ''}
+    <div class="mt-3 grid sm:grid-cols-2 gap-3">
+      ${sq.map((g) => `<div class="squad-group"><p class="squad-title">${esc(g.group)}</p><ul>
+        ${g.players.map((p) => `<li><span class="squad-n">${p.n ?? '–'}</span>${esc(p.name)}</li>`).join('')}
+      </ul></div>`).join('')}
+    </div>
+    ${info.squadSources?.[state.squadSport] ? `<p class="mt-2 text-xs text-ink-3">Fonte: <a class="link" href="${esc(info.squadSources[state.squadSport])}" target="_blank" rel="noopener">${esc(new URL(info.squadSources[state.squadSport]).hostname.replace(/^www\./, ''))}</a></p>` : ''}`
+    : `<p class="empty">Plantel ainda não disponível neste site.${info.site ? ' Consulta o site oficial do clube.' : ''}</p>`;
+
+  const venues = info.venues ? Object.entries(info.venues).map(([sp, v]) => `<div><dt>${SPORT_LABEL[sp]}</dt><dd>${esc(v)}</dd></div>`).join('') : '';
+
+  openSheet(`
+    <div class="flex items-center gap-4 pr-10">
+      <span class="club-badge">${badge(name)}</span>
+      <div class="min-w-0">
+        <h2 class="text-2xl font-extrabold tracking-tight">${esc(name)}</h2>
+        ${info.full || info.city ? `<p class="text-sm text-ink-2">${esc([info.full, info.city].filter(Boolean).join(' · '))}</p>` : ''}
+      </div>
+    </div>
+    <div class="mt-4 flex flex-wrap gap-2">
+      ${info.site ? `<a class="btn btn-ghost" href="${esc(info.site)}" target="_blank" rel="noopener">Site oficial ↗</a>` : ''}
+      ${info.tickets ? `<a class="btn btn-primary" href="${esc(info.tickets)}" target="_blank" rel="noopener">🎟 Bilhetes ↗</a>` : ''}
+    </div>
+    ${venues ? `<h3 class="sheet-h">Pavilhões e estádios</h3><dl class="detail-list">${venues}</dl>` : ''}
+    <h3 class="sheet-h">Competições</h3>
+    <ul class="comp-list">${compRows || '<li class="empty">Sem competições registadas.</li>'}</ul>
+    <h3 class="sheet-h">Próximos jogos</h3>
+    ${matchList(next, { type: 'fixture', showComp: true }, 'Sem jogos agendados.')}
+    <h3 class="sheet-h">Últimos resultados</h3>
+    ${matchList(last, { type: 'result', showComp: true }, 'Sem resultados registados.')}
+    <h3 class="sheet-h">Plantel 2026/27</h3>
+    ${squadHtml}`, { keepScroll });
+}
+
+// ─────────────────────────────── Transmissões ───────────────────────────────
+function allUpcoming() {
+  return comps()
+    .filter(usable)
+    .flatMap((c) => upcoming(c.fixtures).map((m) => ({ ...m, _comp: c })))
+    .sort((a, b) => ts(a.date) - ts(b.date));
+}
+
+function renderTV() {
+  const f = state.filters.tv;
+  const channels = state.data?.channels ?? {};
+  const games = allUpcoming();
+  const used = [...new Set(games.map((m) => m.broadcaster).filter(Boolean))];
+  const options = [{ id: 'todas', label: 'Todas' }, ...used.map((b) => ({ id: b, label: b })), { id: 'none', label: 'Por confirmar' }];
+  const list = games.filter((m) => f === 'todas' || (f === 'none' ? !m.broadcaster : m.broadcaster === f));
+  const withTv = list.filter((m) => m.broadcaster);
+  const without = list.filter((m) => !m.broadcaster);
+
+  $('#panel-tv').innerHTML = `
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="section-title text-petroleo">Onde ver</p>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight">Transmissões televisivas</h2>
+        <p class="mt-1 text-sm text-ink-2">Canal, hora e jogo. Só mostramos o canal quando há confirmação nas fontes.</p>
+      </div>
+      ${chips('tv', options, f)}
+    </div>
+    <div class="mt-6 grid md:grid-cols-3 gap-4">
+      ${Object.entries(channels).map(([name, ch]) => `
+        <article class="glass card">
+          <p class="text-lg font-extrabold">📺 ${esc(name)}</p>
+          <p class="mt-1 text-xs font-semibold text-petroleo">${esc(ch.type)} · ${esc(ch.owner)}</p>
+          <p class="mt-2 text-sm text-ink-2">${esc(ch.how)}</p>
+        </article>`).join('')}
+    </div>
+    <div class="mt-6 grid lg:grid-cols-2 gap-6">
+      <div class="glass card">
+        <h3 class="card-title mb-2">Com transmissão confirmada</h3>
+        ${matchList(withTv, { type: 'fixture', showComp: true }, 'Sem transmissões confirmadas para este filtro.')}
+      </div>
+      <div class="glass card">
+        <h3 class="card-title mb-2">Transmissão por confirmar</h3>
+        ${matchList(without.slice(0, 12), { type: 'fixture', showComp: true }, 'Nada por confirmar neste filtro.')}
+      </div>
+    </div>`;
+}
+
+// ─────────────────────────────── Bilhetes ───────────────────────────────
+function renderTickets() {
+  const games = allUpcoming().filter((m) => !/a definir/i.test(m.home));
+  const benf = clubInfo('SL Benfica');
+  const rows = games.map((m) => {
+    const tk = ticketLinkFor(m);
+    const mid = reg(m, m._comp);
+    return `<article class="ticket-row">
+      <div class="min-w-0">
+        <p class="text-xs font-semibold text-ink-3">${esc(cap(fmtDateTime.format(new Date(m.date))))} · ${esc(m._comp.short)}</p>
+        <p class="mt-1 font-bold truncate"><button type="button" class="link-plain" data-action="match" data-mid="${mid}">${esc(m.home)} <span class="text-ink-3 font-medium">vs</span> ${esc(m.away)}</button></p>
+        <p class="text-xs text-ink-3 truncate">${esc(m.venue ?? 'Local a confirmar')}</p>
+        ${m.tickets?.info ? `<p class="mt-1 text-xs text-petroleo font-semibold">${esc(m.tickets.info)}</p>` : ''}
+      </div>
+      ${tk ? `<a class="btn ${m.tickets || /benfica/i.test(m.home) ? 'btn-primary' : 'btn-ghost'} shrink-0" href="${esc(tk.url)}" target="_blank" rel="noopener">${m.tickets ? 'Comprar' : 'Info'} ↗</a>`
+           : '<span class="text-xs text-ink-3 shrink-0 text-right">Info no clube<br>da casa</span>'}
+    </article>`;
+  }).join('');
+
+  $('#panel-bilhetes').innerHTML = `
+    <div>
+      <p class="section-title text-encarnado">Ir ao jogo</p>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight">Bilhetes</h2>
+      <p class="mt-1 text-sm text-ink-2">Ligações para as páginas oficiais. A compra é feita sempre no site do clube ou da federação.</p>
+    </div>
+    <div class="mt-6 grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 glass card">
+        <h3 class="card-title mb-3">Próximos jogos</h3>
+        <div class="ticket-list">${rows || '<p class="empty">Sem jogos agendados.</p>'}</div>
+      </div>
+      <aside class="lg:col-span-5 glass card">
+        <h3 class="card-title">SL Benfica · como comprar</h3>
+        <p class="mt-2 text-sm text-ink-2">${esc(benf.ticketInfo ?? '')}</p>
+        ${benf.tickets ? `<a class="btn btn-primary mt-4" href="${esc(benf.tickets)}" target="_blank" rel="noopener">🎟 Bilheteira oficial do Benfica ↗</a>` : ''}
+        <h3 class="card-title mt-6">Outros clubes</h3>
+        <ul class="mt-2 space-y-2 text-sm">
+          ${Object.entries(state.data?.clubs ?? {}).filter(([n]) => n !== 'SL Benfica').map(([n, c]) => c.site ? `<li><a class="link" href="${esc(c.site)}" target="_blank" rel="noopener">${esc(n)} — site oficial ↗</a></li>` : '').join('')}
+        </ul>
+        <p class="mt-4 text-xs text-ink-3">Evita revendedores não autorizados: os clubes só garantem bilhetes comprados nos seus canais oficiais.</p>
+      </aside>
+    </div>`;
 }
 
 // ─────────────────────────────── Arranque ───────────────────────────────
