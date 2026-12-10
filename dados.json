@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T10:50:30Z",
+    "updatedAt": "2026-12-10T10:49:41Z",
     "updatedBy": "Elas em Jogo",
     "note": "Todas as competições com dados reais.",
     "sections": {
@@ -14,16 +14,15 @@
     "sources": {
       "liga-placard-futsal-fem": [
         "https://futsalportugal.com/pt/schedule/1/1923",
-        "https://www.slbenfica.pt",
-        "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/12/05/competicao-benfica-jogos-resultados-futebol-e-modalidades-5-dezembro",
-        "https://www.streamfix.io/pt/programacao-tv/portugal/canal-11"
+        "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/12/08/competicao-benfica-jogos-resultados-futebol-e-modalidades-8-dezembro",
+        "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/12/07/agenda-benfica-futebol-e-modalidades-de-7-a-13-de-dezembro",
+        "https://vianatv.pt/futsal-feminino-santa-luzia-fc-perde-na-rececao-aos-leoes-de-porto-salvo/"
       ],
       "liga-lidl-voleibol-fem": [
         "https://fpv-web.dataproject.com/CompetitionStandings.aspx?ID=145",
-        "https://www.slbenfica.pt",
         "https://fpv-web.dataproject.com/CompetitionMatches.aspx?ID=145&PID=192",
-        "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/11/30/agenda-benfica-futebol-e-modalidades-de-30-de-novembro-a-6-de-dezembro",
-        "https://golo.fm/destaque/fc-porto-bate-sporting-e-assume-lideranca-da-liga-de-voleibol-feminino/"
+        "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/12/08/competicao-benfica-jogos-resultados-futebol-e-modalidades-8-dezembro",
+        "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/12/07/agenda-benfica-futebol-e-modalidades-de-7-a-13-de-dezembro"
       ],
       "liga-bpi": [
         "https://resultados.fpf.pt/Competition/Details?competitionId=29839&seasonId=106",
@@ -51,6 +50,48 @@
       "season": "2026/27",
       "sourceUrl": "https://www.fpf.pt/pt/competicoes/futsal/feminino/camp-nacional-futsal-feminino/entrada",
       "results": [
+        {
+          "date": "2026-12-08T20:15:00Z",
+          "round": "Jornada 11",
+          "home": "SCU Torreense",
+          "away": "SL Benfica",
+          "homeScore": 0,
+          "awayScore": 3,
+          "venue": "Pavilhão Desportivo do Externato de Penafirme"
+        },
+        {
+          "date": "2026-12-08T18:00:00Z",
+          "round": "Jornada 11",
+          "home": "Santa Luzia FC",
+          "away": "Leões Porto Salvo",
+          "homeScore": 1,
+          "awayScore": 8,
+          "venue": "Pavilhão Municipal José Natário"
+        },
+        {
+          "date": "2026-12-08T18:00:00Z",
+          "round": "Jornada 11",
+          "home": "Futsal Feijó",
+          "away": "Novasemente/Cavalinho",
+          "homeScore": 4,
+          "awayScore": 4
+        },
+        {
+          "date": "2026-12-08T17:00:00Z",
+          "round": "Jornada 11",
+          "home": "GD Árvore",
+          "away": "Nun'Álvares",
+          "homeScore": 1,
+          "awayScore": 3
+        },
+        {
+          "date": "2026-12-08T15:00:00Z",
+          "round": "Jornada 11",
+          "home": "Maia Futsal",
+          "away": "Atlético CP",
+          "homeScore": 1,
+          "awayScore": 1
+        },
         {
           "date": "2026-12-01T21:30:00Z",
           "round": "Jornada 10",
@@ -95,89 +136,13 @@
         {
           "date": "2026-11-28T15:00:00Z",
           "round": "Jornada 9",
-          "home": "Leões Porto Salvo",
-          "away": "Futsal Feijó",
-          "homeScore": 8,
-          "awayScore": 2
-        },
-        {
-          "date": "2026-11-28T15:00:00Z",
-          "round": "Jornada 9",
           "home": "SL Benfica",
           "away": "GD Árvore",
           "homeScore": 5,
           "awayScore": 0
-        },
-        {
-          "date": "2026-11-28T15:00:00Z",
-          "round": "Jornada 9",
-          "home": "Novasemente/Cavalinho",
-          "away": "Maia Futsal",
-          "homeScore": 1,
-          "awayScore": 3
-        },
-        {
-          "date": "2026-11-28T15:00:00Z",
-          "round": "Jornada 9",
-          "home": "SCU Torreense",
-          "away": "Santa Luzia FC",
-          "homeScore": 1,
-          "awayScore": 1
-        },
-        {
-          "date": "2026-11-28T15:00:00Z",
-          "round": "Jornada 9",
-          "home": "Nun'Álvares",
-          "away": "Atlético CP",
-          "homeScore": 2,
-          "awayScore": 2
-        },
-        {
-          "date": "2026-11-15T16:30:00Z",
-          "round": "Jornada 8",
-          "home": "Maia Futsal",
-          "away": "SL Benfica",
-          "homeScore": 2,
-          "awayScore": 6
         }
       ],
       "fixtures": [
-        {
-          "date": "2026-12-08T15:00:00Z",
-          "round": "Jornada 11",
-          "home": "Maia Futsal",
-          "away": "Atlético CP",
-          "broadcaster": null
-        },
-        {
-          "date": "2026-12-08T17:00:00Z",
-          "round": "Jornada 11",
-          "home": "GD Árvore",
-          "away": "Nun'Álvares",
-          "broadcaster": null
-        },
-        {
-          "date": "2026-12-08T18:00:00Z",
-          "round": "Jornada 11",
-          "home": "Santa Luzia FC",
-          "away": "Leões Porto Salvo",
-          "broadcaster": null
-        },
-        {
-          "date": "2026-12-08T18:00:00Z",
-          "round": "Jornada 11",
-          "home": "Futsal Feijó",
-          "away": "Novasemente/Cavalinho",
-          "broadcaster": null
-        },
-        {
-          "date": "2026-12-08T20:30:00Z",
-          "round": "Jornada 11",
-          "home": "SCU Torreense",
-          "away": "SL Benfica",
-          "venue": "Pavilhão Desportivo do Externato de Penafirme",
-          "broadcaster": "Canal 11"
-        },
         {
           "date": "2027-01-02T16:00:00Z",
           "round": "Jornada 12 (hora a confirmar)",
@@ -189,8 +154,29 @@
         {
           "date": "2027-01-02T16:00:00Z",
           "round": "Jornada 12 (hora a confirmar)",
+          "home": "Atlético CP",
+          "away": "GD Árvore",
+          "broadcaster": null
+        },
+        {
+          "date": "2027-01-02T16:00:00Z",
+          "round": "Jornada 12 (hora a confirmar)",
+          "home": "Maia Futsal",
+          "away": "Santa Luzia FC",
+          "broadcaster": null
+        },
+        {
+          "date": "2027-01-02T16:00:00Z",
+          "round": "Jornada 12 (hora a confirmar)",
           "home": "Nun'Álvares",
           "away": "Futsal Feijó",
+          "broadcaster": null
+        },
+        {
+          "date": "2027-01-02T16:00:00Z",
+          "round": "Jornada 12 (hora a confirmar)",
+          "home": "Novasemente/Cavalinho",
+          "away": "SCU Torreense",
           "broadcaster": null
         },
         {
@@ -199,128 +185,142 @@
           "home": "Santa Luzia FC",
           "away": "SL Benfica",
           "broadcaster": null
+        },
+        {
+          "date": "2027-01-09T16:00:00Z",
+          "round": "Jornada 13 (hora a confirmar)",
+          "home": "Leões Porto Salvo",
+          "away": "Novasemente/Cavalinho",
+          "broadcaster": null
+        },
+        {
+          "date": "2027-01-09T16:00:00Z",
+          "round": "Jornada 13 (hora a confirmar)",
+          "home": "SCU Torreense",
+          "away": "Nun'Álvares",
+          "broadcaster": null
         }
       ],
       "standings": [
         {
           "pos": 1,
           "team": "SL Benfica",
-          "played": 10,
-          "won": 9,
+          "played": 11,
+          "won": 10,
           "drawn": 1,
           "lost": 0,
-          "gf": 42,
+          "gf": 45,
           "ga": 7,
-          "points": 28,
+          "points": 31,
           "form": "VVVVV"
         },
         {
           "pos": 2,
           "team": "Leões Porto Salvo",
-          "played": 10,
-          "won": 8,
+          "played": 11,
+          "won": 9,
           "drawn": 2,
           "lost": 0,
-          "gf": 44,
-          "ga": 9,
-          "points": 26,
+          "gf": 52,
+          "ga": 10,
+          "points": 29,
           "form": "VVVVV"
         },
         {
           "pos": 3,
           "team": "Nun'Álvares",
-          "played": 10,
-          "won": 7,
+          "played": 11,
+          "won": 8,
           "drawn": 2,
           "lost": 1,
-          "gf": 44,
-          "ga": 15,
-          "points": 23,
-          "form": "DVVEV"
+          "gf": 47,
+          "ga": 16,
+          "points": 26,
+          "form": "VVEVV"
         },
         {
           "pos": 4,
           "team": "Atlético CP",
-          "played": 10,
+          "played": 11,
           "won": 4,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 2,
-          "gf": 25,
-          "ga": 22,
-          "points": 16,
-          "form": "DDEEV"
+          "gf": 26,
+          "ga": 23,
+          "points": 17,
+          "form": "DEEVE"
         },
         {
           "pos": 5,
           "team": "Maia Futsal",
-          "played": 10,
+          "played": 11,
           "won": 3,
-          "drawn": 3,
+          "drawn": 4,
           "lost": 4,
-          "gf": 24,
-          "ga": 31,
-          "points": 12,
-          "form": "VDDVD"
+          "gf": 25,
+          "ga": 32,
+          "points": 13,
+          "form": "DDVDE"
         },
         {
           "pos": 6,
           "team": "Futsal Feijó",
-          "played": 10,
+          "played": 11,
           "won": 3,
-          "drawn": 2,
+          "drawn": 3,
           "lost": 5,
-          "gf": 21,
-          "ga": 38,
-          "points": 11,
-          "form": "VVVDD"
+          "gf": 25,
+          "ga": 42,
+          "points": 12,
+          "form": "VVDDE"
         },
         {
           "pos": 7,
           "team": "SCU Torreense",
-          "played": 10,
+          "played": 11,
           "won": 2,
           "drawn": 1,
-          "lost": 7,
+          "lost": 8,
           "gf": 16,
-          "ga": 30,
+          "ga": 33,
           "points": 7,
-          "form": "DVDED"
+          "form": "VDEDD"
         },
         {
           "pos": 8,
           "team": "Novasemente/Cavalinho",
-          "played": 10,
+          "played": 11,
           "won": 1,
-          "drawn": 3,
+          "drawn": 4,
           "lost": 6,
-          "gf": 9,
-          "ga": 30,
-          "points": 6,
-          "form": "EDEDD"
+          "gf": 13,
+          "ga": 34,
+          "points": 7,
+          "form": "DEDDE"
         },
         {
           "pos": 9,
           "team": "Santa Luzia FC",
-          "played": 10,
+          "played": 11,
           "won": 1,
           "drawn": 3,
-          "lost": 6,
-          "gf": 12,
-          "ga": 35,
+          "lost": 7,
+          "gf": 13,
+          "ga": 43,
           "points": 6,
-          "form": "EDDED"
+          "form": "DDEDD"
         },
         {
           "pos": 10,
           "team": "GD Árvore",
-          "played": 10,
+          "played": 11,
           "won": 1,
           "drawn": 1,
-          "lost": 8,
-          "gf": 11,
-          "ga": 31,
+          "lost": 9,
+          "gf": 12,
+          "ga": 34,
           "points": 4,
-          "form": "DDDDV"
+          "form": "DDDVD"
         }
       ],
       "stage": "1.ª fase · 10 equipas"
@@ -558,6 +558,61 @@
       "sourceUrl": "https://fpv-web.dataproject.com/CompetitionStandings.aspx?ID=145",
       "results": [
         {
+          "date": "2026-12-08T18:30:00Z",
+          "round": "Jornada 11",
+          "home": "FC Porto",
+          "away": "Vitória SC",
+          "homeScore": 3,
+          "awayScore": 0,
+          "venue": "Dragão Arena"
+        },
+        {
+          "date": "2026-12-08T18:00:00Z",
+          "round": "Jornada 11",
+          "home": "Leixões SC",
+          "away": "PV Colégio Efanor",
+          "homeScore": 3,
+          "awayScore": 0,
+          "venue": "CDC Matosinhos – Nave Ilídio Ramos"
+        },
+        {
+          "date": "2026-12-08T17:00:00Z",
+          "round": "Jornada 11",
+          "home": "Castêlo da Maia GC",
+          "away": "Sporting CP",
+          "homeScore": 0,
+          "awayScore": 3,
+          "venue": "Pavilhão do Castêlo da Maia GC"
+        },
+        {
+          "date": "2026-12-08T16:00:00Z",
+          "round": "Jornada 11",
+          "home": "CD Fiães",
+          "away": "SL Benfica",
+          "homeScore": 0,
+          "awayScore": 3,
+          "sets": "23-25, 22-25, 15-25",
+          "venue": "Pavilhão Municipal de Fiães"
+        },
+        {
+          "date": "2026-12-08T16:00:00Z",
+          "round": "Jornada 11",
+          "home": "AAS Mamede",
+          "away": "SC Braga",
+          "homeScore": 3,
+          "awayScore": 2,
+          "venue": "Pavilhão Eduardo Soares"
+        },
+        {
+          "date": "2026-12-08T15:00:00Z",
+          "round": "Jornada 11",
+          "home": "GC Vilacondense",
+          "away": "Clube K",
+          "homeScore": 0,
+          "awayScore": 3,
+          "venue": "Pavilhão Desportivo de Vila do Conde"
+        },
+        {
           "date": "2026-12-06T17:00:00Z",
           "round": "Jornada 10",
           "home": "SL Benfica",
@@ -586,33 +641,6 @@
           "venue": "Pavilhão João Rocha"
         },
         {
-          "date": "2026-12-06T15:00:00Z",
-          "round": "Jornada 10",
-          "home": "PV Colégio Efanor",
-          "away": "SC Braga",
-          "homeScore": 2,
-          "awayScore": 3,
-          "venue": "Pavilhão Colégio Efanor"
-        },
-        {
-          "date": "2026-12-05T21:00:00Z",
-          "round": "Jornada 10",
-          "home": "CD Fiães",
-          "away": "GC Vilacondense",
-          "homeScore": 0,
-          "awayScore": 3,
-          "venue": "Pavilhão Municipal de Fiães"
-        },
-        {
-          "date": "2026-12-05T15:00:00Z",
-          "round": "Jornada 10",
-          "home": "Clube K",
-          "away": "Leixões SC",
-          "homeScore": 1,
-          "awayScore": 3,
-          "venue": "Pavilhão CD Laranjeiras"
-        },
-        {
           "date": "2026-11-29T16:00:00Z",
           "round": "Jornada 9",
           "home": "FC Porto",
@@ -621,92 +649,47 @@
           "awayScore": 1,
           "sets": "25-23, 22-25, 25-18, 25-18",
           "venue": "Dragão Arena"
-        },
-        {
-          "date": "2026-11-29T18:00:00Z",
-          "round": "Jornada 9",
-          "home": "Vitória SC",
-          "away": "Sporting CP",
-          "homeScore": 1,
-          "awayScore": 3,
-          "venue": "Pav. Desp. Unidade Vimaranense"
-        },
-        {
-          "date": "2026-11-29T16:00:00Z",
-          "round": "Jornada 9",
-          "home": "Leixões SC",
-          "away": "CD Fiães",
-          "homeScore": 3,
-          "awayScore": 0,
-          "venue": "CDC Matosinhos – Nave Ilídio Ramos"
-        },
-        {
-          "date": "2026-11-29T16:00:00Z",
-          "round": "Jornada 9",
-          "home": "AAS Mamede",
-          "away": "PV Colégio Efanor",
-          "homeScore": 3,
-          "awayScore": 0,
-          "venue": "Pavilhão Eduardo Soares"
-        },
-        {
-          "date": "2026-11-21T20:00:00Z",
-          "round": "Jornada 8",
-          "home": "SL Benfica",
-          "away": "Vitória SC",
-          "homeScore": 3,
-          "awayScore": 0,
-          "sets": "25-16, 25-21, 25-20",
-          "venue": "Pavilhão n.º 2 da Luz"
         }
       ],
       "fixtures": [
         {
-          "date": "2026-12-08T15:00:00Z",
-          "round": "Jornada 11",
-          "home": "GC Vilacondense",
-          "away": "Clube K",
-          "venue": "Pavilhão Desportivo de Vila do Conde",
-          "broadcaster": null
-        },
-        {
-          "date": "2026-12-08T16:00:00Z",
-          "round": "Jornada 11",
-          "home": "CD Fiães",
-          "away": "SL Benfica",
-          "venue": "Pavilhão Municipal de Fiães",
-          "broadcaster": null
-        },
-        {
-          "date": "2026-12-08T16:00:00Z",
-          "round": "Jornada 11",
-          "home": "AAS Mamede",
-          "away": "SC Braga",
-          "venue": "Pavilhão Eduardo Soares",
-          "broadcaster": null
-        },
-        {
-          "date": "2026-12-08T17:00:00Z",
-          "round": "Jornada 11",
-          "home": "Castêlo da Maia GC",
-          "away": "Sporting CP",
-          "venue": "Pavilhão do Castêlo da Maia GC",
-          "broadcaster": null
-        },
-        {
-          "date": "2026-12-08T18:00:00Z",
-          "round": "Jornada 11",
-          "home": "Leixões SC",
-          "away": "PV Colégio Efanor",
-          "venue": "CDC Matosinhos – Nave Ilídio Ramos",
-          "broadcaster": null
-        },
-        {
-          "date": "2026-12-08T18:30:00Z",
-          "round": "Jornada 11",
+          "date": "2026-12-11T20:00:00Z",
+          "round": "Jornada 12",
           "home": "FC Porto",
-          "away": "Vitória SC",
+          "away": "AAS Mamede",
           "venue": "Dragão Arena",
+          "broadcaster": null
+        },
+        {
+          "date": "2026-12-13T15:00:00Z",
+          "round": "Jornada 12",
+          "home": "SC Braga",
+          "away": "Leixões SC",
+          "venue": "Pavilhão AMCO Arena, Braga",
+          "broadcaster": null
+        },
+        {
+          "date": "2026-12-13T15:00:00Z",
+          "round": "Jornada 12",
+          "home": "Vitória SC",
+          "away": "Castêlo da Maia GC",
+          "venue": "Pav. Desp. Unidade Vimaranense",
+          "broadcaster": null
+        },
+        {
+          "date": "2026-12-13T15:00:00Z",
+          "round": "Jornada 12",
+          "home": "Sporting CP",
+          "away": "CD Fiães",
+          "venue": "Pavilhão João Rocha",
+          "broadcaster": null
+        },
+        {
+          "date": "2026-12-13T16:00:00Z",
+          "round": "Jornada 12",
+          "home": "PV Colégio Efanor",
+          "away": "GC Vilacondense",
+          "venue": "Pavilhão Colégio Efanor",
           "broadcaster": null
         },
         {
@@ -724,138 +707,146 @@
           "away": "PV Colégio Efanor",
           "venue": "Pavilhão n.º 2 da Luz",
           "broadcaster": null
+        },
+        {
+          "date": "2026-12-20T16:00:00Z",
+          "round": "Jornada 13",
+          "home": "Castêlo da Maia GC",
+          "away": "FC Porto",
+          "venue": "Pavilhão do Castêlo da Maia GC",
+          "broadcaster": null
         }
       ],
       "standings": [
         {
           "pos": 1,
           "team": "FC Porto",
-          "played": 10,
-          "won": 9,
+          "played": 11,
+          "won": 10,
           "lost": 1,
-          "setsFor": 28,
+          "setsFor": 31,
           "setsAgainst": 7,
-          "points": 26,
+          "points": 29,
           "form": null
         },
         {
           "pos": 2,
           "team": "SL Benfica",
-          "played": 10,
-          "won": 8,
+          "played": 11,
+          "won": 9,
           "lost": 2,
-          "setsFor": 27,
+          "setsFor": 30,
           "setsAgainst": 7,
-          "points": 25,
+          "points": 28,
           "form": null
         },
         {
           "pos": 3,
           "team": "Leixões SC",
-          "played": 10,
-          "won": 8,
+          "played": 11,
+          "won": 9,
           "lost": 2,
-          "setsFor": 24,
+          "setsFor": 27,
           "setsAgainst": 13,
-          "points": 22,
+          "points": 25,
           "form": null
         },
         {
           "pos": 4,
           "team": "Sporting CP",
-          "played": 10,
-          "won": 7,
+          "played": 11,
+          "won": 8,
           "lost": 3,
-          "setsFor": 23,
+          "setsFor": 26,
           "setsAgainst": 11,
-          "points": 22,
+          "points": 25,
           "form": null
         },
         {
           "pos": 5,
           "team": "SC Braga",
-          "played": 9,
+          "played": 10,
           "won": 6,
-          "lost": 3,
-          "setsFor": 20,
-          "setsAgainst": 15,
-          "points": 17,
+          "lost": 4,
+          "setsFor": 22,
+          "setsAgainst": 18,
+          "points": 18,
           "form": null
         },
         {
           "pos": 6,
           "team": "Clube K",
-          "played": 9,
-          "won": 4,
+          "played": 10,
+          "won": 5,
           "lost": 5,
-          "setsFor": 15,
+          "setsFor": 18,
           "setsAgainst": 16,
-          "points": 13,
+          "points": 16,
           "form": null
         },
         {
           "pos": 7,
           "team": "AAS Mamede",
-          "played": 10,
-          "won": 4,
+          "played": 11,
+          "won": 5,
           "lost": 6,
-          "setsFor": 16,
-          "setsAgainst": 21,
-          "points": 12,
+          "setsFor": 19,
+          "setsAgainst": 23,
+          "points": 14,
           "form": null
         },
         {
           "pos": 8,
           "team": "GC Vilacondense",
-          "played": 9,
+          "played": 10,
           "won": 4,
-          "lost": 5,
+          "lost": 6,
           "setsFor": 13,
-          "setsAgainst": 18,
+          "setsAgainst": 21,
           "points": 11,
           "form": null
         },
         {
           "pos": 9,
           "team": "Vitória SC",
-          "played": 10,
+          "played": 11,
           "won": 3,
-          "lost": 7,
+          "lost": 8,
           "setsFor": 17,
-          "setsAgainst": 24,
+          "setsAgainst": 27,
           "points": 11,
           "form": null
         },
         {
           "pos": 10,
           "team": "Castêlo da Maia GC",
-          "played": 9,
+          "played": 10,
           "won": 3,
-          "lost": 6,
+          "lost": 7,
           "setsFor": 13,
-          "setsAgainst": 22,
+          "setsAgainst": 25,
           "points": 9,
           "form": null
         },
         {
           "pos": 11,
           "team": "PV Colégio Efanor",
-          "played": 10,
+          "played": 11,
           "won": 2,
-          "lost": 8,
+          "lost": 9,
           "setsFor": 12,
-          "setsAgainst": 26,
+          "setsAgainst": 29,
           "points": 6,
           "form": null
         },
         {
           "pos": 12,
           "team": "CD Fiães",
-          "played": 10,
+          "played": 11,
           "won": 0,
-          "lost": 10,
+          "lost": 11,
           "setsFor": 2,
-          "setsAgainst": 30,
+          "setsAgainst": 33,
           "points": 0,
           "form": null
         }
